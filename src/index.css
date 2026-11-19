@@ -1,0 +1,110 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700&display=swap");
+@import "tailwindcss";
+@theme {
+  --color-navy: #0f2a44;
+  --color-steel: #2b6ba9;
+  --color-gold: #ffc72c;
+  --color-slate: #334155;
+  --color-offwhite: #f7f8fa;
+  --font-sans: "Inter", sans-serif;
+  --font-heading: "Montserrat", sans-serif;
+}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+  body {
+    background: #fff;
+    color: #334155;
+    font-family: "Inter", sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: #ffc72c;
+    color: #0f2a44;
+  }
+}
+@layer components {
+  .container-shell {
+    width: min(calc(100% - 2rem), 1200px);
+    margin-inline: auto;
+  }
+  .section-space {
+    padding-block: 7rem;
+  }
+  .section-title {
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(2.35rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #2b6ba9;
+  }
+  .focus-ring {
+    outline: none;
+  }
+  .focus-ring:focus-visible {
+    outline: 3px solid #ffc72c;
+    outline-offset: 3px;
+  }
+  .about-page {
+    min-height: 100vh;
+    font-size: 18px;
+    line-height: 1.7;
+  }
+  .about-container {
+    width: min(calc(100% - 2rem), 1200px);
+    margin-inline: auto;
+  }
+  .about-section {
+    padding-block: 7rem;
+  }
+  .about-heading {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .about-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #2b6ba9;
+  }
+}
+@media (max-width: 767px) {
+  .section-space {
+    padding-block: 5rem;
+  }
+  .about-section {
+    padding-block: 4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

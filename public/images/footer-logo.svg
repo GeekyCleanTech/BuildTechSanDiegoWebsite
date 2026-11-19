@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 296" width="588" height="296">
+  <!-- Crane / Scaffolding (Bronze-Brown #967248) -->
+  <g fill="none" stroke="#967248" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- Vertical Tower Mast -->
+    <line x1="70" y1="48" x2="70" y2="177" />
+    <line x1="81" y1="53" x2="81" y2="177" />
+    <line x1="59" y1="177" x2="81" y2="177" />
+    <!-- Top Horizontal Jib -->
+    <line x1="45" y1="74" x2="106" y2="74" />
+    <!-- Mast Cross-Bracing -->
+    <line x1="70" y1="84" x2="81" y2="75" />
+    <line x1="70" y1="98" x2="81" y2="89" />
+    <line x1="70" y1="112" x2="81" y2="103" />
+    <line x1="70" y1="126" x2="81" y2="117" />
+    <line x1="70" y1="140" x2="81" y2="131" />
+    <line x1="70" y1="154" x2="81" y2="145" />
+    <line x1="70" y1="168" x2="81" y2="159" />
+    <!-- Lower Left Angled Brace -->
+    <line x1="53" y1="127" x2="70" y2="113" />
+    <!-- Angled Ladder / Boom -->
+    <line x1="84" y1="101" x2="134" y2="56" />
+    <line x1="84" y1="119" x2="147" y2="68" />
+    <!-- Ladder Rungs & Top Boom -->
+    <line x1="87" y1="98" x2="96" y2="108" />
+    <line x1="96" y1="90" x2="106" y2="100" />
+    <line x1="105" y1="82" x2="115" y2="92" />
+    <line x1="114" y1="74" x2="124" y2="84" />
+    <line x1="123" y1="66" x2="133" y2="76" />
+    <line x1="113" y1="51" x2="142" y2="73" />
+    <!-- Lower Right Vertical Guide Line -->
+    <line x1="99" y1="138" x2="99" y2="195" />
+  </g>
+
+  <!-- Architectural Roof / House Frame (Blue #3288BC) -->
+  <g fill="none" stroke="#3288BC" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- Outer Roof Peak (Overlapping Ridge) -->
+    <line x1="99" y1="121" x2="180" y2="60" stroke-width="4.2" />
+    <line x1="157" y1="60" x2="242" y2="122" stroke-width="4.2" />
+    <!-- Inner Parallel Roofline -->
+    <line x1="126" y1="127" x2="169" y2="95" stroke-width="2.6" />
+    <line x1="169" y1="95" x2="245" y2="155" stroke-width="2.6" />
+    <!-- Left Vertical Wall Lines -->
+    <line x1="117" y1="110" x2="117" y2="177" stroke-width="3.6" />
+    <line x1="126" y1="127" x2="126" y2="177" stroke-width="2.6" />
+    <!-- Right Vertical & Horizontal Structural Grid Lines -->
+    <line x1="221" y1="80" x2="221" y2="185" stroke-width="2.6" />
+    <line x1="167" y1="172" x2="255" y2="172" stroke-width="2.6" />
+  </g>
+
+  <!-- "BTU" Monogram (Gold-Yellow #EDCE52) -->
+  <g fill="#EDCE52">
+    <!-- B -->
+    <path d="M 262 57 H 299 C 319 57 328 68 328 86 C 328 100 321 109 310 112 C 323 115 331 125 331 141 C 331 162 319 173 298 173 H 262 Z
+             M 284 75 V 104 H 296 C 304 104 308 99 308 89 C 308 80 304 75 296 75 Z
+             M 284 121 V 155 H 297 C 306 155 311 149 311 138 C 311 127 306 121 297 121 Z" fill-rule="evenodd" />
+    <!-- T -->
+    <path d="M 334 57 H 398 V 75 H 377 V 173 H 355 V 75 H 334 Z" />
+    <!-- U -->
+    <path d="M 405 57 H 427 V 140 C 427 151 431 156 438 156 C 445 156 449 151 449 140 V 57 H 468 V 139 C 468 163 456 175 437 175 C 417 175 405 163 405 139 Z" />
+  </g>
+
+  <!-- Company Name Subtitle (Charcoal Gray #565658) -->
+  <text x="117" y="222" fill="#565658" font-family="&#39;DIN Condensed&#39;, &#39;Arial Narrow&#39;, &#39;Roboto Condensed&#39;, &#39;Helvetica Neue&#39;, Arial, sans-serif" font-size="33" font-weight="600" letter-spacing="1.4">BuildTech Unlimited, Inc</text>
+</svg>
