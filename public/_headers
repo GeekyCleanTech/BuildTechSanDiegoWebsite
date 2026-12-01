@@ -1,0 +1,13 @@
+# Cloudflare Workers static-assets headers (served from ./dist, copied from public/).
+# Videos and posters keep stable file names, so cache for a day and serve stale
+# for a week while revalidating, instead of the default max-age=0 revalidate-every-visit.
+# Not `immutable`: replacing a clip with the same name must still reach visitors.
+
+/images/*.mp4
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/images/*.webm
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/images/*-poster.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
