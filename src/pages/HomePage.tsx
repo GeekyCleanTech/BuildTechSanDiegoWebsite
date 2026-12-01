@@ -1,17 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Building2,
-  Check,
-  DraftingCompass,
-  HardHat,
-  Phone,
-  Ruler,
-} from "lucide-react";
-import { motion, useInView } from "motion/react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Phone } from "lucide-react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { quoteMailto } from "@/lib/site";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -20,22 +10,18 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 const services = [
   {
     title: "Design & Build",
-    icon: DraftingCompass,
     items: ["Custom Homes", "ADU Companion Unit", "Large Renovations", "Unique Projects"],
   },
   {
     title: "Project Management",
-    icon: HardHat,
     items: ["In-Fill Subdivisions", "Apartment Buildings", "Budgeting & Scheduling"],
   },
   {
     title: "Build From Your Plans",
-    icon: Ruler,
     items: ["New Construction", "Renovations", "Tenant Improvements"],
   },
   {
     title: "Engineering",
-    icon: Building2,
     items: ["Grading & Earthwork", "Underground Utilities", "Erosion Control", "Road Construction"],
   },
 ];
@@ -216,6 +202,142 @@ function Testimonials() {
   );
 }
 
+function ServiceDeck() {
+  const reduceMotion = useReducedMotion();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const total = services.length;
+
+  // One slide per track width (scroll-snap), so the target offset is index * width.
+  const goTo = useCallback(
+    (index: number) => {
+      const track = trackRef.current;
+      if (!track) return;
+      const next = (index + total) % total;
+      track.scrollTo({
+        left: next * track.clientWidth,
+        behavior: reduceMotion ? "auto" : "smooth",
+      });
+    },
+    [reduceMotion, total],
+  );
+
+  // Swipes and scroll-snap move the track natively; derive the active slide from it.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() =>
+        setActive(Math.round(track.scrollLeft / track.clientWidth)),
+      );
+    };
+    track.addEventListener("scroll", update, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      track.removeEventListener("scroll", update);
+    };
+  }, []);
+
+  return (
+    <div
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Our services"
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          goTo(active - 1);
+        }
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          goTo(active + 1);
+        }
+      }}
+      className="relative overflow-hidden rounded-xl bg-navy text-white shadow-[0_22px_50px_rgba(15,42,68,.13)]"
+    >
+      <div className="absolute inset-x-0 top-0 z-10 h-1 bg-gold" />
+      <div
+        ref={trackRef}
+        tabIndex={0}
+        aria-live="polite"
+        className="focus-ring flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {services.map((s, index) => (
+          <div
+            key={s.title}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${total}`}
+            className="grid min-h-[30rem] w-full shrink-0 snap-center content-center gap-10 p-8 pt-12 sm:min-h-[26rem] sm:p-12 lg:min-h-[24rem] lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:gap-16 lg:p-16"
+          >
+            <div>
+              <p className="font-heading text-sm font-bold tracking-[.18em] text-gold">
+                {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+              </p>
+              <div className="mt-5 h-1 w-14 bg-gold" />
+              <h3 className="mt-6 break-words font-heading text-4xl font-bold leading-[1.05] tracking-[-.02em] sm:text-5xl lg:text-6xl">
+                {s.title}
+              </h3>
+            </div>
+            <ul className="space-y-4 sm:space-y-5">
+              {s.items.map((item) => (
+                <li key={item} className="flex gap-4 text-lg leading-snug text-white/90 sm:text-xl">
+                  <Check
+                    className="mt-1 size-5 shrink-0 text-gold"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="flex items-center justify-between gap-4 border-t border-white/10 px-6 py-4 sm:px-12 lg:px-16">
+        <div className="-ml-2 flex items-center">
+          {services.map((s, index) => (
+            <button
+              key={s.title}
+              type="button"
+              aria-label={`Go to slide ${index + 1}`}
+              aria-current={index === active ? "true" : undefined}
+              onClick={() => goTo(index)}
+              className="focus-ring grid h-9 w-9 place-items-center rounded-full"
+            >
+              <span
+                className={`h-2.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${index === active ? "w-6 bg-gold" : "w-2.5 bg-white/35"}`}
+              />
+            </button>
+          ))}
+        </div>
+        <div className="flex gap-3">
+          <Button
+            type="button"
+            variant="outlineLight"
+            size="icon"
+            aria-label="Previous service"
+            onClick={() => goTo(active - 1)}
+          >
+            <ArrowLeft aria-hidden="true" />
+          </Button>
+          <Button
+            type="button"
+            variant="outlineLight"
+            size="icon"
+            aria-label="Next service"
+            onClick={() => goTo(active + 1)}
+          >
+            <ArrowRight aria-hidden="true" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function HomePage() {
   useEffect(() => {
     document.title = "BuildTech Unlimited San Diego – Building Inspiring Spaces";
@@ -321,35 +443,9 @@ export default function HomePage() {
                 Our Services
               </h2>
             </FadeUp>
-            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {services.map((s, index) => {
-                const Icon = s.icon;
-                return (
-                  <FadeUp key={s.title} delay={index * 0.07} className="h-full">
-                    <article className="group relative h-full overflow-hidden rounded-xl border border-slate-200 bg-white p-7 shadow-[0_12px_35px_rgba(15,42,68,.06)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_22px_50px_rgba(15,42,68,.13)]">
-                      <div className="absolute inset-x-0 top-0 h-1 bg-gold" />
-                      <div className="mb-8 grid size-14 place-items-center rounded-xl bg-navy text-gold transition-transform duration-300 group-hover:scale-105">
-                        <Icon className="size-6" strokeWidth={1.7} />
-                      </div>
-                      <h3 className="font-heading text-[1.4rem] font-bold leading-tight tracking-[-.02em] text-navy">
-                        {s.title}
-                      </h3>
-                      <ul className="mt-7 space-y-4">
-                        {s.items.map((item) => (
-                          <li key={item} className="flex gap-3 text-[15px] leading-snug text-slate">
-                            <Check
-                              className="mt-0.5 size-4 shrink-0 text-steel"
-                              strokeWidth={2.5}
-                            />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </article>
-                  </FadeUp>
-                );
-              })}
-            </div>
+            <FadeUp>
+              <ServiceDeck />
+            </FadeUp>
           </div>
         </section>
 
