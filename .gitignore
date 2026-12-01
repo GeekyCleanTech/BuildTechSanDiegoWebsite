@@ -3,8 +3,9 @@ dist/
 build/
 .cache/
 .env*
+.env
 !.env.example
-# Wrangler local secrets for `wrangler pages dev`
+# Wrangler local secrets for `wrangler dev`
 .dev.vars
 .wrangler/
 .vite/
