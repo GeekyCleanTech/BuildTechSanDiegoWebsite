@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "buildtechsandiego",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Client-side routes (/about, etc.) are served by index.html instead of 404ing.
+    "not_found_handling": "single-page-application"
+  }
+}
