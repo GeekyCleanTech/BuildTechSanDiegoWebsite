@@ -1,7 +1,7 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { phoneDisplay, phoneHref } from "@/lib/site";
+import { contactEmail, phoneDisplay, phoneHref } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /**
@@ -281,13 +281,15 @@ export function ContactForm({
             <TriangleAlert className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
             <p>
               {errorMessage}{" "}
-              <span className="whitespace-nowrap">
-                You can also call us at{" "}
-                <a href={phoneHref} className="font-semibold underline underline-offset-2">
-                  {phoneDisplay}
-                </a>
-                .
-              </span>
+              You can also call us at{" "}
+              <a href={phoneHref} className="whitespace-nowrap font-semibold underline underline-offset-2">
+                {phoneDisplay}
+              </a>{" "}
+              or email{" "}
+              <a href={`mailto:${contactEmail}`} className="font-semibold underline underline-offset-2">
+                {contactEmail}
+              </a>
+              .
             </p>
           </div>
         )}

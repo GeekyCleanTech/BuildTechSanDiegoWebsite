@@ -9,7 +9,7 @@ import { Lightbox } from "@/components/gallery/Lightbox";
 import { useGallerySeo } from "@/components/gallery/useGallerySeo";
 import { Button } from "@/components/ui/button";
 import { PHOTOS, categoryLabel, isCategorySlug, photosIn, type CategorySlug } from "@/data/gallery";
-import { phoneDisplay, phoneHref, quoteMailto } from "@/lib/site";
+import { phoneDisplay, phoneHref, quoteHref } from "@/lib/site";
 
 export default function GalleryPage() {
   useGallerySeo();
@@ -51,7 +51,7 @@ export default function GalleryPage() {
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Button asChild size="lg">
-                <a href={quoteMailto}>
+                <a href={quoteHref}>
                   <Mail aria-hidden="true" />
                   GET A FREE QUOTE
                 </a>
@@ -120,7 +120,7 @@ export default function GalleryPage() {
             </div>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
               <Button asChild size="lg">
-                <a href={quoteMailto}>
+                <a href={quoteHref}>
                   <Mail aria-hidden="true" />
                   GET A FREE QUOTE
                 </a>
