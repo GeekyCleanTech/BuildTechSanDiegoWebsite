@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Phone } from "lucide-react";
 import { motion, useInView, useReducedMotion } from "motion/react";
@@ -7,22 +7,53 @@ import { quoteMailto } from "@/lib/site";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
+// Slide backgrounds are decorative. `mobile` / `desktop` are object-position focal points:
+// the slide is portrait on phones and wide on desktop, so object-cover trims different edges.
 const services = [
   {
     title: "Design & Build",
     items: ["Custom Homes", "ADU Companion Unit", "Large Renovations", "Unique Projects"],
+    image: {
+      src: "/images/service-design-build.webp",
+      width: 1200,
+      height: 896,
+      mobile: "48% 50%",
+      desktop: "50% 36%",
+    },
   },
   {
     title: "Project Management",
     items: ["In-Fill Subdivisions", "Apartment Buildings", "Budgeting & Scheduling"],
+    image: {
+      // Low-resolution source (438x324); the overlay and browser smoothing carry it.
+      src: "/images/service-project-management.webp",
+      width: 438,
+      height: 324,
+      mobile: "40% 45%",
+      desktop: "50% 40%",
+    },
   },
   {
     title: "Build From Your Plans",
     items: ["New Construction", "Renovations", "Tenant Improvements"],
+    image: {
+      src: "/images/service-build-from-plans.webp",
+      width: 1200,
+      height: 896,
+      mobile: "42% 45%",
+      desktop: "50% 45%",
+    },
   },
   {
     title: "Engineering",
     items: ["Grading & Earthwork", "Underground Utilities", "Erosion Control", "Road Construction"],
+    image: {
+      src: "/images/service-engineering.webp",
+      width: 1515,
+      height: 688,
+      mobile: "10% 50%",
+      desktop: "50% 50%",
+    },
   },
 ];
 
@@ -270,9 +301,24 @@ function ServiceDeck() {
             role="group"
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${total}`}
-            className="grid min-h-[30rem] w-full shrink-0 snap-center content-center gap-10 p-8 pt-12 sm:min-h-[26rem] sm:p-12 lg:min-h-[24rem] lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:gap-16 lg:p-16"
+            className="relative isolate flex min-h-[34rem] w-full shrink-0 snap-center flex-col justify-center overflow-hidden bg-navy p-8 pt-12 sm:min-h-[30rem] sm:p-12 lg:min-h-[36rem] lg:p-16"
           >
-            <div>
+            <img
+              src={s.image.src}
+              alt=""
+              aria-hidden="true"
+              width={s.image.width}
+              height={s.image.height}
+              loading={index === 0 ? "eager" : "lazy"}
+              decoding="async"
+              draggable={false}
+              style={{ "--pos-m": s.image.mobile, "--pos-d": s.image.desktop } as CSSProperties}
+              className="absolute inset-0 -z-20 h-full w-full select-none object-cover [object-position:var(--pos-m)] sm:[object-position:var(--pos-d)]"
+            />
+            {/* Phones/tablets: text spans the slide, so darken evenly. Desktop: fade from the text side. */}
+            <div className="absolute inset-0 -z-10 bg-navy/80 lg:hidden" />
+            <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-navy/90 via-navy/70 to-navy/35 lg:block" />
+            <div className="max-w-xl">
               <p className="font-heading text-sm font-bold tracking-[.18em] text-gold">
                 {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
               </p>
@@ -280,19 +326,19 @@ function ServiceDeck() {
               <h3 className="mt-6 break-words font-heading text-4xl font-bold leading-[1.05] tracking-[-.02em] sm:text-5xl lg:text-6xl">
                 {s.title}
               </h3>
+              <ul className="mt-8 space-y-4 sm:space-y-5">
+                {s.items.map((item) => (
+                  <li key={item} className="flex gap-4 text-lg leading-snug text-white sm:text-xl">
+                    <Check
+                      className="mt-1 size-5 shrink-0 text-gold"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="space-y-4 sm:space-y-5">
-              {s.items.map((item) => (
-                <li key={item} className="flex gap-4 text-lg leading-snug text-white/90 sm:text-xl">
-                  <Check
-                    className="mt-1 size-5 shrink-0 text-gold"
-                    strokeWidth={2.5}
-                    aria-hidden="true"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
           </div>
         ))}
       </div>
