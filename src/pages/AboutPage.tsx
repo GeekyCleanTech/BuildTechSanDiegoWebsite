@@ -45,6 +45,12 @@ const timeline = [
 const primaryServices = [
   {
     image: "/images/home-02.jpg",
+    // Remove this `video` entry to roll back to the static photo above.
+    video: {
+      webm: "/images/custom-homes.webm",
+      mp4: "/images/custom-homes.mp4",
+      poster: "/images/custom-homes-poster.jpg",
+    },
     alt: "BuildTech custom home completed in San Diego County",
     title: "Custom Homes",
     text: "Ground-up design-build homes, from semi-custom subdivisions to one-of-a-kind canyon estates.",
