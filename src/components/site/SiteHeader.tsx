@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Mail, Menu } from "lucide-react";
+import { Mail, Menu, Phone } from "lucide-react";
 import { useLocation } from "react-router";
 import { Button } from "@/components/ui/button";
 import { quoteMailto } from "@/lib/site";
@@ -55,6 +55,13 @@ export function SiteHeader() {
               {item.label}
             </a>
           ))}
+          <a
+            href="tel:6196797051"
+            className="focus-ring inline-flex items-center gap-2 rounded py-2 font-heading text-sm font-bold text-white transition-colors hover:text-gold"
+          >
+            <Phone className="size-4" aria-hidden="true" />
+            619-679-7051
+          </a>
           <Button asChild variant="outlineGold" size="sm">
             <a href={quoteMailto}>GET A FREE QUOTE</a>
           </Button>
