@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* `dark:` variants apply inside any ancestor with the `dark` class (the site has no global dark theme). */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Self-hosted fonts (latin subset; covers English and Spanish). Inter is one variable file for 400-700. */
 @font-face {

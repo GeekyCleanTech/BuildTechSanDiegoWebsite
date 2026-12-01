@@ -3,7 +3,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Phone } from "lucide-react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
-import { quoteMailto } from "@/lib/site";
+import { quoteHref } from "@/lib/site";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { LoopVideo } from "@/components/site/LoopVideo";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -446,7 +446,7 @@ export default function HomePage() {
               </h1>
               <div className="mt-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
                 <Button asChild size="lg">
-                  <a href={quoteMailto}>
+                  <a href={quoteHref}>
                     GET A FREE QUOTE
                     <ArrowUpRight />
                   </a>
@@ -563,7 +563,7 @@ export default function HomePage() {
                 Contact us today for all your construction needs
               </p>
               <Button asChild size="lg" className="mt-10">
-                <a href={quoteMailto}>
+                <a href={quoteHref}>
                   GET A FREE QUOTE
                   <ArrowUpRight />
                 </a>

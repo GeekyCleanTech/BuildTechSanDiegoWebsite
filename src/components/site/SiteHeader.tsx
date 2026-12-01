@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Mail, Menu, Phone } from "lucide-react";
 import { useLocation } from "react-router";
 import { Button } from "@/components/ui/button";
-import { quoteMailto } from "@/lib/site";
+import { quoteHref } from "@/lib/site";
 import { isCurrent, navHref, navItems } from "@/lib/nav";
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
@@ -57,7 +57,7 @@ export function SiteHeader() {
             619-679-7051
           </a>
           <Button asChild variant="outlineGold" size="sm">
-            <a href={quoteMailto}>GET A FREE QUOTE</a>
+            <a href={quoteHref}>GET A FREE QUOTE</a>
           </Button>
         </nav>
         <Sheet>
@@ -83,7 +83,7 @@ export function SiteHeader() {
                 ))}
               </nav>
               <Button asChild className="mt-10 w-full">
-                <a href={quoteMailto}>
+                <a href={quoteHref}>
                   <Mail aria-hidden="true" />
                   GET A FREE QUOTE
                 </a>
