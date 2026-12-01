@@ -3,6 +3,10 @@ dist/
 build/
 .cache/
 .env*
+!.env.example
+# Wrangler local secrets for `wrangler pages dev`
+.dev.vars
+.wrangler/
 .vite/
 vite.config.*.timestamp-*
 *.tsbuildinfo

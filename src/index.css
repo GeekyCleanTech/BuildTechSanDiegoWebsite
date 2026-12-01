@@ -1,5 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700&display=swap");
 @import "tailwindcss";
+/* `dark:` variants apply inside any ancestor with the `dark` class (the site has no global dark theme). */
+@custom-variant dark (&:where(.dark, .dark *));
 @theme {
   --color-navy: #0f2a44;
   --color-steel: #2b6ba9;
