@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Menu, Phone } from "lucide-react";
+import { Mail, Menu } from "lucide-react";
 import { useLocation } from "react-router";
 import { Button } from "@/components/ui/button";
+import { quoteMailto } from "@/lib/site";
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const navItems = [
@@ -55,7 +56,7 @@ export function SiteHeader() {
             </a>
           ))}
           <Button asChild variant="outlineGold" size="sm">
-            <a href="tel:6196797051">GET A FREE QUOTE</a>
+            <a href={quoteMailto}>GET A FREE QUOTE</a>
           </Button>
         </nav>
         <Sheet>
@@ -80,8 +81,8 @@ export function SiteHeader() {
                 ))}
               </nav>
               <Button asChild className="mt-10 w-full">
-                <a href="tel:6196797051">
-                  <Phone aria-hidden="true" />
+                <a href={quoteMailto}>
+                  <Mail aria-hidden="true" />
                   GET A FREE QUOTE
                 </a>
               </Button>

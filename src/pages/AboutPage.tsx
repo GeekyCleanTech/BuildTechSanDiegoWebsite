@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
+import { quoteMailto } from "@/lib/site";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
@@ -407,7 +408,7 @@ function CTABand() {
           </p>
           <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
             <Button asChild size="lg">
-              <a href="tel:6196797051">
+              <a href={quoteMailto}>
                 Get a Free Quote <ArrowRight />
               </a>
             </Button>
@@ -470,7 +471,7 @@ export default function AboutPage() {
                 </div>
                 <div className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
                   <Button asChild size="lg">
-                    <a href="tel:6196797051">
+                    <a href={quoteMailto}>
                       Get a Free Quote <ArrowRight />
                     </a>
                   </Button>
@@ -655,7 +656,7 @@ export default function AboutPage() {
         className={`fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/96 p-3 shadow-[0_-8px_30px_rgba(15,42,68,.14)] backdrop-blur md:hidden ${showStickyCta ? "translate-y-0" : "pointer-events-none translate-y-full"} transition-transform duration-300`}
       >
         <Button asChild className="w-full">
-          <a href="tel:6196797051">
+          <a href={quoteMailto}>
             <KeyRound />
             Get a Free Quote
           </a>
