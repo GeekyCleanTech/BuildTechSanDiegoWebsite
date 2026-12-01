@@ -51,12 +51,24 @@ const primaryServices = [
   },
   {
     image: "/images/home-03.jpg",
+    // Remove this `video` entry to roll back to the static photo above.
+    video: {
+      webm: "/images/adu-income-properties.webm",
+      mp4: "/images/adu-income-properties.mp4",
+      poster: "/images/adu-income-properties-poster.jpg",
+    },
     alt: "BuildTech residential property in San Diego County",
     title: "ADUs & Income Properties",
     text: "Detached, attached and garage-conversion ADUs plus multi-family — permit to keys.",
   },
   {
     image: "/images/buildtech-framing.jpg",
+    // Remove this `video` entry to roll back to the static photo above.
+    video: {
+      webm: "/images/sell-renovate.webm",
+      mp4: "/images/sell-renovate.mp4",
+      poster: "/images/sell-renovate-poster.jpg",
+    },
     alt: "BuildTech renovation project during construction",
     title: "Renovate-to-Sell",
     text: "Full-scale rehabs of trustee-sale and investment properties, scoped for return and built for speed.",
