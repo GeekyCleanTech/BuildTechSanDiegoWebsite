@@ -5,6 +5,7 @@ import { motion, useInView, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { quoteMailto } from "@/lib/site";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { LoopVideo } from "@/components/site/LoopVideo";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
 // Slide backgrounds are decorative. `mobile` / `desktop` are object-position focal points:
@@ -389,6 +390,17 @@ export default function HomePage() {
     document.title = "BuildTech Unlimited San Diego – Building Inspiring Spaces";
   }, []);
 
+  // Arriving from another page via /#section (e.g. "View projects" -> /#gallery): the browser's own
+  // fragment scroll runs before React has rendered the section, so scroll once it exists.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const frame = requestAnimationFrame(() =>
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" }),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <>
       <SiteHeader />
@@ -515,21 +527,16 @@ export default function HomePage() {
         </section>
 
         <section id="gallery" className="bg-white py-6" aria-label="BuildTech project gallery">
-          <div className="grid gap-3 px-3 md:grid-cols-3">
-            {[
-              ["/images/home-02.jpg", "BuildTech custom home exterior"],
-              ["/images/home-03.jpg", "Paradise View semi-custom home"],
-              ["/images/home-04.jpg", "BuildTech Poway subdivision home"],
-            ].map(([src, alt], index) => (
-              <FadeUp key={src} delay={index * 0.06} className="overflow-hidden rounded-xl">
-                <img
-                  src={src}
-                  alt={alt}
-                  loading="lazy"
-                  className="h-[320px] w-full object-cover transition-transform duration-700 hover:scale-[1.03] md:h-[400px]"
-                />
-              </FadeUp>
-            ))}
+          <div className="px-3">
+            <FadeUp className="overflow-hidden rounded-xl">
+              <LoopVideo
+                webm="/images/gallery-custom-homes.webm"
+                mp4="/images/gallery-custom-homes.mp4"
+                poster="/images/gallery-custom-homes-poster.jpg"
+                label="BuildTech custom home project"
+                className="aspect-video h-auto max-h-[80vh] w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+              />
+            </FadeUp>
           </div>
         </section>
 
