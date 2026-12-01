@@ -217,8 +217,25 @@ function ServiceCard({
   const compact = size === "compact";
   const medium = size === "medium";
   const reduceMotion = useReducedMotion();
+  const videoRef = useRef<HTMLVideoElement>(null);
   const mediaClass =
     "h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]";
+
+  // Play only while the clip is on screen; pause when scrolled away to save battery/data.
+  // Reduced-motion users never play, so there's nothing to observe.
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || reduceMotion) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) el.play().catch(() => {});
+        else el.pause();
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [video, reduceMotion]);
   return (
     <Reveal delay={index * 0.07} className="h-full">
       <article
@@ -234,6 +251,7 @@ function ServiceCard({
               <video
                 key={reduceMotion ? "static" : "motion"}
                 ref={(el) => {
+                  videoRef.current = el;
                   // React doesn't reliably emit the `muted` attribute; autoplay needs it.
                   if (el) el.muted = true;
                 }}
