@@ -87,6 +87,73 @@
     color: #2b6ba9;
   }
 }
+@layer components {
+  /* Gallery: justified rows that keep every photo's true aspect ratio.
+     Each tile's flex-basis and flex-grow are proportional to its ratio, so tiles in a row
+     end up with equal heights. The ::after filler stops the last row from stretching. */
+  .gallery-grid {
+    --row-h: 240px;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .gallery-grid::after {
+    content: "";
+    flex-grow: 1000000;
+  }
+  .gallery-item {
+    min-width: 0;
+    transform-origin: 0 0;
+  }
+  .gallery-focus {
+    outline: none;
+  }
+  .gallery-focus:focus-visible {
+    outline: 3px solid #0f2a44;
+    outline-offset: 3px;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .compare-input:focus-visible + .compare-handle .compare-knob {
+    outline: 3px solid #ffc72c;
+    outline-offset: 3px;
+  }
+  .lb[data-state="open"] {
+    animation: lb-in 160ms ease-out;
+  }
+  .lb[data-state="closed"] {
+    animation: lb-out 120ms ease-in forwards;
+  }
+}
+@keyframes lb-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes lb-out {
+  to {
+    opacity: 0;
+  }
+}
+@media (min-width: 1536px) {
+  .gallery-grid {
+    --row-h: 280px;
+  }
+}
+@media (max-width: 639px) {
+  .gallery-grid {
+    --row-h: 190px;
+    gap: 10px;
+  }
+}
 @media (max-width: 767px) {
   .section-space {
     padding-block: 5rem;

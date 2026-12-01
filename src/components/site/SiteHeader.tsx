@@ -3,15 +3,8 @@ import { Mail, Menu, Phone } from "lucide-react";
 import { useLocation } from "react-router";
 import { Button } from "@/components/ui/button";
 import { quoteMailto } from "@/lib/site";
+import { isCurrent, navHref, navItems } from "@/lib/nav";
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-
-const navItems = [
-  { label: "HOME", homeHref: "#home", aboutHref: "/#home" },
-  { label: "ABOUT", homeHref: "/about", aboutHref: "/about" },
-  { label: "WHY US", homeHref: "#president", aboutHref: "#mission" },
-  { label: "GALLERY", homeHref: "#gallery", aboutHref: "/#gallery" },
-  { label: "CONTACT", homeHref: "#contact", aboutHref: "#contact" },
-] as const;
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -49,7 +42,8 @@ export function SiteHeader() {
           {navItems.map((item) => (
             <a
               key={item.label}
-              href={isHome ? item.homeHref : item.aboutHref}
+              href={navHref(item, location.pathname)}
+              aria-current={isCurrent(item, location.pathname) ? "page" : undefined}
               className="focus-ring rounded py-2 text-[11px] font-bold tracking-[.08em] text-white/85 transition-colors hover:text-gold"
             >
               {item.label}
@@ -78,7 +72,8 @@ export function SiteHeader() {
                 {navItems.map((item, index) => (
                   <SheetClose asChild key={item.label}>
                     <a
-                      href={isHome ? item.homeHref : item.aboutHref}
+                      href={navHref(item, location.pathname)}
+                      aria-current={isCurrent(item, location.pathname) ? "page" : undefined}
                       className="focus-ring border-b border-white/10 py-5 font-heading text-lg font-bold text-white transition-colors hover:text-gold"
                     >
                       <span className="mr-4 text-xs text-gold">0{index + 1}</span>

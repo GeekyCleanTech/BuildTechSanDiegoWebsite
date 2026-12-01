@@ -1,16 +1,9 @@
 import { Phone } from "lucide-react";
 import { useLocation } from "react-router";
-
-const navItems = [
-  { label: "HOME", homeHref: "#home", aboutHref: "/#home" },
-  { label: "ABOUT", homeHref: "/about", aboutHref: "/about" },
-  { label: "WHY US", homeHref: "#president", aboutHref: "#mission" },
-  { label: "GALLERY", homeHref: "#gallery", aboutHref: "/#gallery" },
-  { label: "CONTACT", homeHref: "#contact", aboutHref: "#contact" },
-] as const;
+import { isCurrent, navHref, navItems } from "@/lib/nav";
 
 export function SiteFooter() {
-  const isHome = useLocation().pathname === "/";
+  const { pathname } = useLocation();
 
   return (
     <footer className="bg-[#091c2d] py-16 text-white">
@@ -36,7 +29,8 @@ export function SiteFooter() {
             <nav className="mt-6 flex flex-col gap-3" aria-label="Footer navigation">
               {navItems.map((item) => (
                 <a
-                  href={isHome ? item.homeHref : item.aboutHref}
+                  href={navHref(item, pathname)}
+                  aria-current={isCurrent(item, pathname) ? "page" : undefined}
                   key={item.label}
                   className="focus-ring w-fit rounded text-sm text-white/65 transition-colors hover:text-white"
                 >
@@ -70,7 +64,7 @@ export function SiteFooter() {
             </a>
           </div>
         </div>
-        <div className="pt-7 text-xs uppercase tracking-[.12em] text-white/40">
+        <div className="pt-7 text-xs uppercase tracking-[.12em] text-white/65">
           © {new Date().getFullYear()} BuildTech Unlimited, Inc.
         </div>
       </div>
