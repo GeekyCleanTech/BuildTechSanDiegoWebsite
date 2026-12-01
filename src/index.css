@@ -1,5 +1,21 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700&display=swap");
 @import "tailwindcss";
+
+/* Self-hosted fonts (latin subset; covers English and Spanish). Inter is one variable file for 400-700. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fonts/inter-latin-variable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/montserrat-latin-700.woff2") format("woff2");
+}
+
 @theme {
   --color-navy: #0f2a44;
   --color-steel: #2b6ba9;
