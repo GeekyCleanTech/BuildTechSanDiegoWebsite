@@ -84,6 +84,13 @@ const renovationServices = [
   },
   {
     image: "/images/home-04.jpg",
+    // Remove this `video` entry to roll back to the static photo above.
+    video: {
+      webm: "/images/bathroom-remodel.webm",
+      mp4: "/images/bathroom-remodel.mp4",
+      poster: "/images/bathroom-remodel-poster.jpg",
+      label: "BuildTech bathroom remodeling project",
+    },
     alt: "BuildTech residential remodeling project",
     title: "Bathroom Remodels",
     text: "Full gut-and-rebuild bathrooms, plumbing to tile.",
@@ -193,7 +200,7 @@ function TimelineStep({
   );
 }
 
-type ServiceVideo = { webm: string; mp4: string; poster: string };
+type ServiceVideo = { webm: string; mp4: string; poster: string; label?: string };
 
 function ServiceCard({
   image,
@@ -256,7 +263,7 @@ function ServiceCard({
                   if (el) el.muted = true;
                 }}
                 role="img"
-                aria-label={alt}
+                aria-label={video.label ?? alt}
                 autoPlay={!reduceMotion}
                 muted
                 loop={!reduceMotion}
