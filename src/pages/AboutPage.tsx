@@ -84,6 +84,14 @@ const primaryServices = [
 const renovationServices = [
   {
     image: "/images/cta-build.jpg",
+    // Remove this `video` entry to roll back to the static photo above.
+    video: {
+      webm: "/images/renovations.webm",
+      mp4: "/images/renovations.mp4",
+      poster: "/images/renovations-poster.jpg",
+      // 16:9 clip in a 16:7 box: bias toward the top so the pendant lights aren't cropped.
+      position: "center 10%",
+    },
     alt: "BuildTech whole-home renovation project",
     title: "Whole-Home Renovations & Room Additions",
     text: "Extensive remodels and second-story view additions.",
@@ -218,7 +226,13 @@ function TimelineStep({
   );
 }
 
-type ServiceVideo = { webm: string; mp4: string; poster: string; label?: string };
+type ServiceVideo = {
+  webm: string;
+  mp4: string;
+  poster: string;
+  label?: string;
+  position?: string;
+};
 
 function ServiceCard({
   image,
@@ -288,6 +302,7 @@ function ServiceCard({
                 playsInline
                 preload={reduceMotion ? "none" : "metadata"}
                 poster={video.poster}
+                style={video.position ? { objectPosition: video.position } : undefined}
                 className={mediaClass}
               >
                 <source src={video.webm} type="video/webm" />
