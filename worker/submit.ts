@@ -1,13 +1,13 @@
 /**
- * POST /api/submit — contact-form endpoint (Cloudflare Pages Function).
+ * POST /api/submit — contact-form handler, routed here by worker/index.ts.
  *
  * 1. Validates the JSON payload and rejects honeypot hits.
  * 2. Appends a row to a Google Sheet (service-account JWT signed with Web Crypto).
  * 3. Emails the lead to RECIPIENT_EMAIL via the Cloudflare Email Service REST API,
  *    with Reply-To set to the submitter.
  *
- * No Node-only libraries: just fetch + crypto.subtle, so it runs on the edge runtime.
- * All secrets come from `env` (Pages dashboard → Settings → Variables and Secrets).
+ * No Node-only libraries: just fetch + crypto.subtle, so it runs on the Workers runtime.
+ * All secrets come from `env` (Worker → Settings → Variables and Secrets; see .env.example).
  */
 
 export interface Env {
@@ -45,16 +45,10 @@ const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 const GOOGLE_SHEETS_SCOPE = "https://www.googleapis.com/auth/spreadsheets";
 
 // ---------------------------------------------------------------------------
-// Route handlers
+// Handler
 // ---------------------------------------------------------------------------
 
-export const onRequestPost = async ({
-  request,
-  env,
-}: {
-  request: Request;
-  env: Env;
-}): Promise<Response> => {
+export async function handleSubmit(request: Request, env: Env): Promise<Response> {
   // Browsers always send Origin on cross-site POSTs; refuse anything not from this site.
   const origin = request.headers.get("Origin");
   if (origin && origin !== new URL(request.url).origin) {
@@ -109,14 +103,14 @@ export const onRequestPost = async ({
     return respond(502, { ok: false, error: "We couldn't send your message right now." });
   }
   return respond(200, { ok: true });
-};
+}
 
-/** Without this, GET /api/submit would fall through to the SPA's index.html with a 200. */
-export const onRequest = async (): Promise<Response> =>
-  new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
+export function methodNotAllowed(): Response {
+  return new Response(JSON.stringify({ ok: false, error: "Method not allowed." }), {
     status: 405,
     headers: { "Content-Type": "application/json", Allow: "POST", "Cache-Control": "no-store" },
   });
+}
 
 // ---------------------------------------------------------------------------
 // Validation

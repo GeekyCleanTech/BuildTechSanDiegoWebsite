@@ -2,9 +2,17 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "buildtechsandiego",
   "compatibility_date": "2026-12-01",
+  // Handles /api/* (the contact form endpoint). See worker/index.ts.
+  "main": "./worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     // Client-side routes (/about, etc.) are served by index.html instead of 404ing.
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+    // Only API calls invoke the Worker; every other request is served straight from static assets.
+    "run_worker_first": ["/api/*"]
+  },
+  // Required by `wrangler preview`, which Workers Builds runs for non-production branches.
+  // Previews do not inherit production variables or secrets: set them on the Previews Base config.
+  "previews": {}
 }

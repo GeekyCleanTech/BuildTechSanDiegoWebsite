@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 /**
  * Reusable contact / quote-request form.
  *
- * Posts JSON to `endpoint` (default `/api/submit`, the Cloudflare Pages Function in
- * functions/api/submit.ts) without reloading the page, and shows loading / success / error states.
+ * Posts JSON to `endpoint` (default `/api/submit`, handled by the Worker in worker/submit.ts)
+ * without reloading the page, and shows loading / success / error states.
  *
  * Dark mode: dark styles apply inside any ancestor with the `dark` class
  * (see `@custom-variant dark` in src/index.css), e.g. `<div className="dark">…</div>`.
@@ -18,7 +18,7 @@ type FieldName = "name" | "email" | "phone" | "message";
 type FieldErrors = Partial<Record<FieldName, string>>;
 type Status = "idle" | "loading" | "success" | "error";
 
-// Keep in sync with LIMITS in functions/api/submit.ts.
+// Keep in sync with LIMITS in worker/submit.ts.
 const MAX = { name: 100, email: 254, phone: 30, message: 5000 } as const;
 const REQUEST_TIMEOUT_MS = 20_000;
 
