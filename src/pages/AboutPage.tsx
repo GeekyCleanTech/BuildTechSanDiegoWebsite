@@ -72,6 +72,12 @@ const renovationServices = [
   },
   {
     image: "/images/buildtech-kitchen.jpg",
+    // Remove this `video` entry to roll back to the static photo above.
+    video: {
+      webm: "/images/buildtech-kitchen.webm",
+      mp4: "/images/buildtech-kitchen.mp4",
+      poster: "/images/buildtech-kitchen-poster.jpg",
+    },
     alt: "Finished BuildTech kitchen remodel",
     title: "Kitchen Remodels",
     text: "Layout, cabinetry, mechanical and finish work under one contract.",
@@ -187,8 +193,11 @@ function TimelineStep({
   );
 }
 
+type ServiceVideo = { webm: string; mp4: string; poster: string };
+
 function ServiceCard({
   image,
+  video,
   alt,
   icon: Icon,
   title,
@@ -197,6 +206,7 @@ function ServiceCard({
   size,
 }: {
   image?: string;
+  video?: ServiceVideo;
   alt?: string;
   icon?: IconType;
   title: string;
@@ -206,6 +216,9 @@ function ServiceCard({
 }) {
   const compact = size === "compact";
   const medium = size === "medium";
+  const reduceMotion = useReducedMotion();
+  const mediaClass =
+    "h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]";
   return (
     <Reveal delay={index * 0.07} className="h-full">
       <article
@@ -215,12 +228,31 @@ function ServiceCard({
           <div
             className={`${medium ? "aspect-[16/7]" : "aspect-video"} overflow-hidden bg-slate-100`}
           >
-            <img
-              src={image}
-              alt={alt ?? ""}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
-            />
+            {video ? (
+              // Reduced-motion users get the poster only: no autoplay, no loop.
+              // `key` remounts the element if the OS preference changes mid-session.
+              <video
+                key={reduceMotion ? "static" : "motion"}
+                ref={(el) => {
+                  // React doesn't reliably emit the `muted` attribute; autoplay needs it.
+                  if (el) el.muted = true;
+                }}
+                role="img"
+                aria-label={alt}
+                autoPlay={!reduceMotion}
+                muted
+                loop={!reduceMotion}
+                playsInline
+                preload={reduceMotion ? "none" : "metadata"}
+                poster={video.poster}
+                className={mediaClass}
+              >
+                <source src={video.webm} type="video/webm" />
+                <source src={video.mp4} type="video/mp4" />
+              </video>
+            ) : (
+              <img src={image} alt={alt ?? ""} loading="lazy" className={mediaClass} />
+            )}
           </div>
         )}
         {compact && Icon && (
