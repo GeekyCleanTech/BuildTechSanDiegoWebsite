@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* Don't generate utilities from the old Vite app or migration docs: only src/ drives the CSS. */
+@source not "../../legacy";
+@source not "../../docs";
 /* `dark:` variants apply inside any ancestor with the `dark` class (the site has no global dark theme). */
 @custom-variant dark (&:where(.dark, .dark *));
 
