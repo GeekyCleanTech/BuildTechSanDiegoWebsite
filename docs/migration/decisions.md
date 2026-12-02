@@ -21,4 +21,7 @@ Calls made during the Astro migration. "Owner" = approved by the site owner; "Ag
 | 15 | Gallery is the only React island (`client:visible`); everything else is vanilla `<script>` (embla-carousel vanilla for testimonials) | Agent (in approved plan) | 1 of 22 components hydrated; home ships ~9 KB gzip JS instead of 190 KB |
 | 16 | Reduced motion now honoured everywhere: Home FadeUp, Counter and hero entrance no longer animate; no video autoplays (hero video included) | Agent | Legacy ignored the setting on Home only; accessibility fix, same visual end state |
 | 17 | Videos ship poster-only in static HTML; a script starts playback when visible and motion is allowed | Agent | No autoplay without JS or under reduced motion |
-| 18 | Contact form: focus moves to the first server-error field, the success panel, or Name after "send another" | Agent | Small a11y improvement over legacy |
+| 18 | Contact form: focus moves to the first server-error field (or the submit button on a network/timeout error), the success panel, or Name after "send another" | Agent | Small a11y improvement over legacy |
+| 19 | `/contact` keeps the live site's og:description (site.json text) while its meta description is the contact text | Agent (QA fix) | Decision #4 covered og:title and the description meta only; og:description preserved as-is. Aligning it with the page description is an open question for the owner |
+| 20 | Font preload links added for the two self-hosted woff2 files | Agent | Faster first paint of headings/body text; no visual change |
+| 21 | 404 page's WHY US / CONTACT nav anchors point to the 404 page's own `#mission` section and `#contact` buttons | Agent | Nav uses the About-page link set for unknown paths; avoids dead anchors |

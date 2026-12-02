@@ -4,6 +4,8 @@
 export interface Props {
   title: string;
   description: string;
+  /** og:description when it must differ from the meta description (defaults to `description`). */
+  ogDescription?: string;
   canonical?: string;
   ogType?: string;
   ogImage?: string;
@@ -13,8 +15,18 @@ export interface Props {
   noindex?: boolean;
 }
 
-const { title, description, canonical, ogType, ogImage, twitterCard, jsonLd, jsonLdId, noindex } =
-  Astro.props;
+const {
+  title,
+  description,
+  ogDescription,
+  canonical,
+  ogType,
+  ogImage,
+  twitterCard,
+  jsonLd,
+  jsonLdId,
+  noindex,
+} = Astro.props;
 ---
 
 <title>{title}</title>
@@ -23,7 +35,7 @@ const { title, description, canonical, ogType, ogImage, twitterCard, jsonLd, jso
 {canonical && <link rel="canonical" href={canonical} />}
 {ogType && <meta property="og:type" content={ogType} />}
 <meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
+<meta property="og:description" content={ogDescription ?? description} />
 {canonical && <meta property="og:url" content={canonical} />}
 {ogImage && <meta property="og:image" content={ogImage} />}
 {twitterCard && <meta name="twitter:card" content={twitterCard} />}
