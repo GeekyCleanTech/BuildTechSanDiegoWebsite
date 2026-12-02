@@ -1,0 +1,1172 @@
+{
+  "baseline": "https://buildtechsandiego.misty-star-f3c9.workers.dev",
+  "capturedAt": "2026-12-02T21:04:08.117Z",
+  "notes": {
+    "/gallery": "307 -> /gallery/ (Cloudflare assets auto-trailing-slash)",
+    "/nonexistent": "SPA shell, renders HomePage (soft 404)",
+    "/robots.txt": "SPA HTML shell, not a robots file",
+    "/sitemap.xml": "SPA HTML shell, not a sitemap"
+  },
+  "pages": {
+    "/": {
+      "rendered": {
+        "title": "BuildTech Unlimited San Diego – Building Inspiring Spaces",
+        "lang": "en",
+        "meta": [
+          {
+            "name": "viewport",
+            "content": "width=device-width, initial-scale=1.0"
+          },
+          {
+            "name": "description",
+            "content": "BuildTech Unlimited, Inc. — construction, real estate development, and project management throughout San Diego County."
+          },
+          {
+            "name": "description",
+            "content": "Explore BuildTech Unlimited’s residential, multifamily, and commercial construction services in San Diego, view homeowner testimonials, and request a free quote."
+          },
+          {
+            "property": "og:title",
+            "content": "Figma Make App"
+          },
+          {
+            "property": "og:description",
+            "content": "Explore BuildTech Unlimited’s residential, multifamily, and commercial construction services in San Diego, view homeowner testimonials, and request a free quote."
+          }
+        ],
+        "canonical": null,
+        "icons": [
+          {
+            "rel": "icon",
+            "href": "/favicon.png"
+          }
+        ],
+        "jsonLd": []
+      },
+      "raw": {
+        "title": "BuildTech Unlimited San Diego – Building Inspiring Spaces",
+        "lang": "en",
+        "meta": [
+          {
+            "name": "viewport",
+            "content": "width=device-width, initial-scale=1.0"
+          },
+          {
+            "name": "description",
+            "content": "BuildTech Unlimited, Inc. — construction, real estate development, and project management throughout San Diego County."
+          },
+          {
+            "name": "description",
+            "content": "Explore BuildTech Unlimited’s residential, multifamily, and commercial construction services in San Diego, view homeowner testimonials, and request a free quote."
+          },
+          {
+            "property": "og:title",
+            "content": "Figma Make App"
+          },
+          {
+            "property": "og:description",
+            "content": "Explore BuildTech Unlimited’s residential, multifamily, and commercial construction services in San Diego, view homeowner testimonials, and request a free quote."
+          }
+        ],
+        "canonical": null,
+        "icons": [
+          {
+            "rel": "icon",
+            "href": "/favicon.png"
+          }
+        ],
+        "jsonLd": []
+      }
+    },
+    "/about": {
+      "rendered": {
+        "title": "About BuildTech Unlimited, Inc. – San Diego General Contractor",
+        "lang": "en",
+        "meta": [
+          {
+            "name": "viewport",
+            "content": "width=device-width, initial-scale=1.0"
+          },
+          {
+            "name": "description",
+            "content": "BuildTech Unlimited, Inc. — construction, real estate development, and project management throughout San Diego County."
+          },
+          {
+            "name": "description",
+            "content": "Explore BuildTech Unlimited’s residential, multifamily, and commercial construction services in San Diego, view homeowner testimonials, and request a free quote."
+          },
+          {
+            "property": "og:title",
+            "content": "Figma Make App"
+          },
+          {
+            "property": "og:description",
+            "content": "Explore BuildTech Unlimited’s residential, multifamily, and commercial construction services in San Diego, view homeowner testimonials, and request a free quote."
+          }
+        ],
+        "canonical": null,
+        "icons": [
+          {
+            "rel": "icon",
+            "href": "/favicon.png"
+          }
+        ],
+        "jsonLd": []
+      },
+      "raw": {
+        "title": "BuildTech Unlimited San Diego – Building Inspiring Spaces",
+        "lang": "en",
+        "meta": [
+          {
+            "name": "viewport",
+            "content": "width=device-width, initial-scale=1.0"
+          },
+          {
+            "name": "description",
+            "content": "BuildTech Unlimited, Inc. — construction, real estate development, and project management throughout San Diego County."
+          },
+          {
+            "name": "description",
+            "content": "Explore BuildTech Unlimited’s residential, multifamily, and commercial construction services in San Diego, view homeowner testimonials, and request a free quote."
+          },
+          {
+            "property": "og:title",
+            "content": "Figma Make App"
+          },
+          {
+            "property": "og:description",
+            "content": "Explore BuildTech Unlimited’s residential, multifamily, and commercial construction services in San Diego, view homeowner testimonials, and request a free quote."
+          }
+        ],
+        "canonical": null,
+        "icons": [
+          {
+            "rel": "icon",
+            "href": "/favicon.png"
+          }
+        ],
+        "jsonLd": []
+      }
+    },
+    "/gallery/": {
+      "rendered": {
+        "title": "Project Gallery | BuildTech Unlimited San Diego",
+        "lang": "en",
+        "meta": [
+          {
+            "name": "viewport",
+            "content": "width=device-width, initial-scale=1.0"
+          },
+          {
+            "name": "description",
+            "content": "Browse 44 photos of custom homes, ADUs, remodels, grading and engineering work by BuildTech Unlimited, a San Diego general contractor for 35+ years."
+          },
+          {
+            "property": "og:type",
+            "content": "website"
+          },
+          {
+            "property": "og:title",
+            "content": "Project Gallery | BuildTech Unlimited San Diego"
+          },
+          {
+            "property": "og:description",
+            "content": "Browse 44 photos of custom homes, ADUs, remodels, grading and engineering work by BuildTech Unlimited, a San Diego general contractor for 35+ years."
+          },
+          {
+            "property": "og:url",
+            "content": "https://buildtechsandiego.com/gallery/"
+          },
+          {
+            "property": "og:image",
+            "content": "https://buildtechsandiego.com/images/projects/2025/10/124.webp"
+          },
+          {
+            "name": "twitter:card",
+            "content": "summary_large_image"
+          },
+          {
+            "name": "twitter:image",
+            "content": "https://buildtechsandiego.com/images/projects/2025/10/124.webp"
+          }
+        ],
+        "canonical": "https://buildtechsandiego.com/gallery/",
+        "icons": [
+          {
+            "rel": "icon",
+            "href": "/favicon.png"
+          }
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "ImageGallery",
+            "@id": "https://buildtechsandiego.com/gallery/#gallery",
+            "name": "Project Gallery | BuildTech Unlimited San Diego",
+            "description": "Browse 44 photos of custom homes, ADUs, remodels, grading and engineering work by BuildTech Unlimited, a San Diego general contractor for 35+ years.",
+            "url": "https://buildtechsandiego.com/gallery/",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@type": "Organization",
+              "name": "BuildTech Unlimited, Inc.",
+              "url": "https://buildtechsandiego.com",
+              "telephone": "+1-619-679-7051"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "contentUrl": "https://buildtechsandiego.com/images/projects/2025/10/124.webp"
+            },
+            "hasPart": [
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/10/124.webp",
+                "name": "Two-story custom home exterior with a landscaped hillside yard",
+                "description": "Two-story custom home exterior with a landscaped hillside yard",
+                "width": 600,
+                "height": 357,
+                "genre": "Custom Home"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/10/123.webp",
+                "name": "Custom home exterior with an attached garage and front lawn",
+                "description": "Custom home exterior with an attached garage and front lawn",
+                "width": 600,
+                "height": 412,
+                "genre": "Custom Home"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/10/126.webp",
+                "name": "Custom home with a red tile roof and flower beds",
+                "description": "Custom home with a red tile roof and flower beds",
+                "width": 600,
+                "height": 473,
+                "genre": "Custom Home"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/10/128.webp",
+                "name": "Mediterranean-style custom home with a tile roof and garage",
+                "description": "Mediterranean-style custom home with a tile roof and garage",
+                "width": 600,
+                "height": 285,
+                "genre": "Custom Home"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/10/125.avif",
+                "name": "Stucco custom home exterior with a rounded tower element",
+                "description": "Stucco custom home exterior with a rounded tower element",
+                "width": 600,
+                "height": 317,
+                "genre": "Custom Home"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/10/129.webp",
+                "name": "Two-story custom home with a gray exterior and two-car garage",
+                "description": "Two-story custom home with a gray exterior and two-car garage",
+                "width": 600,
+                "height": 384,
+                "genre": "Custom Home"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/BER-EXT-AFTER-scaled-2.webp",
+                "name": "ADU exterior after construction",
+                "description": "ADU exterior after construction",
+                "width": 1920,
+                "height": 1016,
+                "genre": "ADU | Income Property"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/dew-ext-after-scaled-2.webp",
+                "name": "Income property exterior after construction",
+                "description": "Income property exterior after construction",
+                "width": 1920,
+                "height": 1393,
+                "genre": "ADU | Income Property"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-multifamily-design-build-1.webp",
+                "name": "Multifamily design-build project exterior",
+                "description": "Multifamily design-build project exterior",
+                "width": 1668,
+                "height": 1190,
+                "genre": "ADU | Income Property"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/BER-EXT-BEFORE-scaled-2.webp",
+                "name": "ADU exterior before construction",
+                "description": "ADU exterior before construction",
+                "width": 1920,
+                "height": 978,
+                "genre": "ADU | Income Property"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/dew-ext-before-scaled-2.webp",
+                "name": "Income property exterior before construction",
+                "description": "Income property exterior before construction",
+                "width": 1920,
+                "height": 1440,
+                "genre": "ADU | Income Property"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/whis-ext-after-1.webp",
+                "name": "Renovated stucco home exterior with an arched wood door, after completion",
+                "description": "Renovated stucco home exterior with an arched wood door, after completion",
+                "width": 1920,
+                "height": 1294,
+                "genre": "Renovation | Room Addition"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/BTU-Pt.-Loma-historic-property-ADU-addition-1.webp",
+                "name": "Point Loma historic property with an ADU addition",
+                "description": "Point Loma historic property with an ADU addition",
+                "width": 933,
+                "height": 651,
+                "genre": "Renovation | Room Addition"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/dew-custom-fence-scaled-2.webp",
+                "name": "Custom wood fence and stone entry courtyard",
+                "description": "Custom wood fence and stone entry courtyard",
+                "width": 1920,
+                "height": 1394,
+                "genre": "Renovation | Room Addition"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Dewitt-1057-Price-remodel-16-scaled-2.webp",
+                "name": "Remodeled interior staircase with a cable railing",
+                "description": "Remodeled interior staircase with a cable railing",
+                "width": 1920,
+                "height": 1440,
+                "genre": "Renovation | Room Addition"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/IMG_5026-scaled-e1740968809243-1.webp",
+                "name": "Home addition under construction with scaffolding",
+                "description": "Home addition under construction with scaffolding",
+                "width": 1920,
+                "height": 1438,
+                "genre": "Renovation | Room Addition"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/vern-rear-ext-after-1.webp",
+                "name": "Rear exterior and pool of a renovated home, after completion",
+                "description": "Rear exterior and pool of a renovated home, after completion",
+                "width": 1893,
+                "height": 1418,
+                "genre": "Renovation | Room Addition"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-Framing-subdivision-1.webp",
+                "name": "Subdivision framing in progress on a hillside site",
+                "description": "Subdivision framing in progress on a hillside site",
+                "width": 1802,
+                "height": 1259,
+                "genre": "Project Management"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-subdivision-pre-final-aerial-1.webp",
+                "name": "Aerial view of a subdivision near completion",
+                "description": "Aerial view of a subdivision near completion",
+                "width": 1035,
+                "height": 695,
+                "genre": "Project Management"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/pv-subdivision-scaled-2.webp",
+                "name": "Completed home in a new subdivision",
+                "description": "Completed home in a new subdivision",
+                "width": 1920,
+                "height": 1268,
+                "genre": "Project Management"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/custom-homes-build-Buildtech-Construction-Masters-photos-266-1.webp",
+                "name": "Custom home wood framing under construction",
+                "description": "Custom home wood framing under construction",
+                "width": 1456,
+                "height": 1081,
+                "genre": "Project Management"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-complex-custom-home-build-1.webp",
+                "name": "Multi-level custom home framing on a hillside lot",
+                "description": "Multi-level custom home framing on a hillside lot",
+                "width": 795,
+                "height": 496,
+                "genre": "Project Management"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-Poway-roofwork-aerial-1.webp",
+                "name": "Aerial view of roofwork in Poway",
+                "description": "Aerial view of roofwork in Poway",
+                "width": 743,
+                "height": 344,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-La-Paz-Summit-Lemon-orchard-construction-1-1-1.webp",
+                "name": "Road and curb construction beside a lemon orchard at La Paz Summit",
+                "description": "Road and curb construction beside a lemon orchard at La Paz Summit",
+                "width": 1665,
+                "height": 1116,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-foundation-work-1.webp",
+                "name": "Foundation forms and a concrete pump boom on a building site",
+                "description": "Foundation forms and a concrete pump boom on a building site",
+                "width": 954,
+                "height": 618,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-Paradise-View-grass-and-concrete-drive-1.webp",
+                "name": "Crew placing a concrete drive at Paradise View",
+                "description": "Crew placing a concrete drive at Paradise View",
+                "width": 500,
+                "height": 350,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-Paradise-View-grading-road-work1-1.webp",
+                "name": "Grading and road work at Paradise View",
+                "description": "Grading and road work at Paradise View",
+                "width": 1498,
+                "height": 1123,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-Paradise-View-grading-road-work2-1.webp",
+                "name": "Grading equipment and crew on road work at Paradise View",
+                "description": "Grading equipment and crew on road work at Paradise View",
+                "width": 1283,
+                "height": 1076,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-grading-aerial-1.webp",
+                "name": "Aerial view of a graded building site",
+                "description": "Aerial view of a graded building site",
+                "width": 1830,
+                "height": 1135,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/sub-d-Buildtech-Construction-Masters-photos-020-e1587967209835-1.webp",
+                "name": "Aerial view of subdivision grading",
+                "description": "Aerial view of subdivision grading",
+                "width": 1920,
+                "height": 1540,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-Mike-Corless-1.webp",
+                "name": "Earth scraper and a worker on a graded site",
+                "description": "Earth scraper and a worker on a graded site",
+                "width": 1600,
+                "height": 1200,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-Paradise-View-road-work-line-of-sight-1.webp",
+                "name": "Excavators and crew at a Paradise View road work site",
+                "description": "Excavators and crew at a Paradise View road work site",
+                "width": 1500,
+                "height": 1125,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/cortez-before-scaled-2.webp",
+                "name": "Kitchen before remodel with open shelving and base cabinets",
+                "description": "Kitchen before remodel with open shelving and base cabinets",
+                "width": 1920,
+                "height": 1440,
+                "genre": "Kitchen & Bath"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/cortez-after-scaled-3.webp",
+                "name": "Kitchen after remodel with gray-green cabinets and wood-look flooring",
+                "description": "Kitchen after remodel with gray-green cabinets and wood-look flooring",
+                "width": 1920,
+                "height": 1215,
+                "genre": "Kitchen & Bath"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/mira-before-scaled-2.webp",
+                "name": "Kitchen before remodel with dated cabinets and an electric range",
+                "description": "Kitchen before remodel with dated cabinets and an electric range",
+                "width": 1920,
+                "height": 1329,
+                "genre": "Kitchen & Bath"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/mira-after-2.webp",
+                "name": "Kitchen after remodel with white cabinets and a gas range",
+                "description": "Kitchen after remodel with white cabinets and a gas range",
+                "width": 986,
+                "height": 620,
+                "genre": "Kitchen & Bath"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/wind-river-k-before-scaled-2.webp",
+                "name": "Kitchen before remodel with wood cabinets and tile countertops",
+                "description": "Kitchen before remodel with wood cabinets and tile countertops",
+                "width": 1920,
+                "height": 1468,
+                "genre": "Kitchen & Bath"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/wind-river-k-after-1.webp",
+                "name": "Kitchen after remodel with white cabinets and island seating",
+                "description": "Kitchen after remodel with white cabinets and island seating",
+                "width": 937,
+                "height": 667,
+                "genre": "Kitchen & Bath"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/cort-before-scaled-2.webp",
+                "name": "Bathroom before remodel with a walk-in shower",
+                "description": "Bathroom before remodel with a walk-in shower",
+                "width": 1920,
+                "height": 1391,
+                "genre": "Kitchen & Bath"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/cort-after-scaled-2.webp",
+                "name": "Bathroom after remodel with new tile and vanity",
+                "description": "Bathroom after remodel with new tile and vanity",
+                "width": 1920,
+                "height": 1417,
+                "genre": "Kitchen & Bath"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/wind-1.webp",
+                "name": "Renovated home interior with an open staircase and living area",
+                "description": "Renovated home interior with an open staircase and living area",
+                "width": 1000,
+                "height": 667,
+                "genre": "Trustee Sale Renovation"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/vista-ext-reno-1.webp",
+                "name": "Exterior of a renovated single-story home with a covered porch",
+                "description": "Exterior of a renovated single-story home with a covered porch",
+                "width": 1596,
+                "height": 1130,
+                "genre": "Trustee Sale Renovation"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/forney-1.webp",
+                "name": "Renovated home exterior with a detached garage",
+                "description": "Renovated home exterior with a detached garage",
+                "width": 1920,
+                "height": 1215,
+                "genre": "Trustee Sale Renovation"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/7th-ave-after-2-1.webp",
+                "name": "Renovated kitchen with white cabinets and granite counters, after completion",
+                "description": "Renovated kitchen with white cabinets and granite counters, after completion",
+                "width": 1200,
+                "height": 800,
+                "genre": "Trustee Sale Renovation"
+              }
+            ]
+          }
+        ]
+      },
+      "raw": {
+        "title": "Project Gallery | BuildTech Unlimited San Diego",
+        "lang": "en",
+        "meta": [
+          {
+            "name": "viewport",
+            "content": "width=device-width, initial-scale=1.0"
+          },
+          {
+            "name": "description",
+            "content": "Browse 44 photos of custom homes, ADUs, remodels, grading and engineering work by BuildTech Unlimited, a San Diego general contractor for 35+ years."
+          },
+          {
+            "property": "og:type",
+            "content": "website"
+          },
+          {
+            "property": "og:title",
+            "content": "Project Gallery | BuildTech Unlimited San Diego"
+          },
+          {
+            "property": "og:description",
+            "content": "Browse 44 photos of custom homes, ADUs, remodels, grading and engineering work by BuildTech Unlimited, a San Diego general contractor for 35+ years."
+          },
+          {
+            "property": "og:url",
+            "content": "https://buildtechsandiego.com/gallery/"
+          },
+          {
+            "property": "og:image",
+            "content": "https://buildtechsandiego.com/images/projects/2025/10/124.webp"
+          },
+          {
+            "name": "twitter:card",
+            "content": "summary_large_image"
+          },
+          {
+            "name": "twitter:image",
+            "content": "https://buildtechsandiego.com/images/projects/2025/10/124.webp"
+          }
+        ],
+        "canonical": "https://buildtechsandiego.com/gallery/",
+        "icons": [
+          {
+            "rel": "icon",
+            "href": "/favicon.png"
+          }
+        ],
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@type": "ImageGallery",
+            "@id": "https://buildtechsandiego.com/gallery/#gallery",
+            "name": "Project Gallery | BuildTech Unlimited San Diego",
+            "description": "Browse 44 photos of custom homes, ADUs, remodels, grading and engineering work by BuildTech Unlimited, a San Diego general contractor for 35+ years.",
+            "url": "https://buildtechsandiego.com/gallery/",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@type": "Organization",
+              "name": "BuildTech Unlimited, Inc.",
+              "url": "https://buildtechsandiego.com",
+              "telephone": "+1-619-679-7051"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "contentUrl": "https://buildtechsandiego.com/images/projects/2025/10/124.webp"
+            },
+            "hasPart": [
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/10/124.webp",
+                "name": "Two-story custom home exterior with a landscaped hillside yard",
+                "description": "Two-story custom home exterior with a landscaped hillside yard",
+                "width": 600,
+                "height": 357,
+                "genre": "Custom Home"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/10/123.webp",
+                "name": "Custom home exterior with an attached garage and front lawn",
+                "description": "Custom home exterior with an attached garage and front lawn",
+                "width": 600,
+                "height": 412,
+                "genre": "Custom Home"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/10/126.webp",
+                "name": "Custom home with a red tile roof and flower beds",
+                "description": "Custom home with a red tile roof and flower beds",
+                "width": 600,
+                "height": 473,
+                "genre": "Custom Home"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/10/128.webp",
+                "name": "Mediterranean-style custom home with a tile roof and garage",
+                "description": "Mediterranean-style custom home with a tile roof and garage",
+                "width": 600,
+                "height": 285,
+                "genre": "Custom Home"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/10/125.avif",
+                "name": "Stucco custom home exterior with a rounded tower element",
+                "description": "Stucco custom home exterior with a rounded tower element",
+                "width": 600,
+                "height": 317,
+                "genre": "Custom Home"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/10/129.webp",
+                "name": "Two-story custom home with a gray exterior and two-car garage",
+                "description": "Two-story custom home with a gray exterior and two-car garage",
+                "width": 600,
+                "height": 384,
+                "genre": "Custom Home"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/BER-EXT-AFTER-scaled-2.webp",
+                "name": "ADU exterior after construction",
+                "description": "ADU exterior after construction",
+                "width": 1920,
+                "height": 1016,
+                "genre": "ADU | Income Property"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/dew-ext-after-scaled-2.webp",
+                "name": "Income property exterior after construction",
+                "description": "Income property exterior after construction",
+                "width": 1920,
+                "height": 1393,
+                "genre": "ADU | Income Property"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-multifamily-design-build-1.webp",
+                "name": "Multifamily design-build project exterior",
+                "description": "Multifamily design-build project exterior",
+                "width": 1668,
+                "height": 1190,
+                "genre": "ADU | Income Property"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/BER-EXT-BEFORE-scaled-2.webp",
+                "name": "ADU exterior before construction",
+                "description": "ADU exterior before construction",
+                "width": 1920,
+                "height": 978,
+                "genre": "ADU | Income Property"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/dew-ext-before-scaled-2.webp",
+                "name": "Income property exterior before construction",
+                "description": "Income property exterior before construction",
+                "width": 1920,
+                "height": 1440,
+                "genre": "ADU | Income Property"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/whis-ext-after-1.webp",
+                "name": "Renovated stucco home exterior with an arched wood door, after completion",
+                "description": "Renovated stucco home exterior with an arched wood door, after completion",
+                "width": 1920,
+                "height": 1294,
+                "genre": "Renovation | Room Addition"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/BTU-Pt.-Loma-historic-property-ADU-addition-1.webp",
+                "name": "Point Loma historic property with an ADU addition",
+                "description": "Point Loma historic property with an ADU addition",
+                "width": 933,
+                "height": 651,
+                "genre": "Renovation | Room Addition"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/dew-custom-fence-scaled-2.webp",
+                "name": "Custom wood fence and stone entry courtyard",
+                "description": "Custom wood fence and stone entry courtyard",
+                "width": 1920,
+                "height": 1394,
+                "genre": "Renovation | Room Addition"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Dewitt-1057-Price-remodel-16-scaled-2.webp",
+                "name": "Remodeled interior staircase with a cable railing",
+                "description": "Remodeled interior staircase with a cable railing",
+                "width": 1920,
+                "height": 1440,
+                "genre": "Renovation | Room Addition"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/IMG_5026-scaled-e1740968809243-1.webp",
+                "name": "Home addition under construction with scaffolding",
+                "description": "Home addition under construction with scaffolding",
+                "width": 1920,
+                "height": 1438,
+                "genre": "Renovation | Room Addition"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/vern-rear-ext-after-1.webp",
+                "name": "Rear exterior and pool of a renovated home, after completion",
+                "description": "Rear exterior and pool of a renovated home, after completion",
+                "width": 1893,
+                "height": 1418,
+                "genre": "Renovation | Room Addition"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-Framing-subdivision-1.webp",
+                "name": "Subdivision framing in progress on a hillside site",
+                "description": "Subdivision framing in progress on a hillside site",
+                "width": 1802,
+                "height": 1259,
+                "genre": "Project Management"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-subdivision-pre-final-aerial-1.webp",
+                "name": "Aerial view of a subdivision near completion",
+                "description": "Aerial view of a subdivision near completion",
+                "width": 1035,
+                "height": 695,
+                "genre": "Project Management"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/pv-subdivision-scaled-2.webp",
+                "name": "Completed home in a new subdivision",
+                "description": "Completed home in a new subdivision",
+                "width": 1920,
+                "height": 1268,
+                "genre": "Project Management"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/custom-homes-build-Buildtech-Construction-Masters-photos-266-1.webp",
+                "name": "Custom home wood framing under construction",
+                "description": "Custom home wood framing under construction",
+                "width": 1456,
+                "height": 1081,
+                "genre": "Project Management"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-complex-custom-home-build-1.webp",
+                "name": "Multi-level custom home framing on a hillside lot",
+                "description": "Multi-level custom home framing on a hillside lot",
+                "width": 795,
+                "height": 496,
+                "genre": "Project Management"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-Poway-roofwork-aerial-1.webp",
+                "name": "Aerial view of roofwork in Poway",
+                "description": "Aerial view of roofwork in Poway",
+                "width": 743,
+                "height": 344,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-La-Paz-Summit-Lemon-orchard-construction-1-1-1.webp",
+                "name": "Road and curb construction beside a lemon orchard at La Paz Summit",
+                "description": "Road and curb construction beside a lemon orchard at La Paz Summit",
+                "width": 1665,
+                "height": 1116,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-foundation-work-1.webp",
+                "name": "Foundation forms and a concrete pump boom on a building site",
+                "description": "Foundation forms and a concrete pump boom on a building site",
+                "width": 954,
+                "height": 618,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-Paradise-View-grass-and-concrete-drive-1.webp",
+                "name": "Crew placing a concrete drive at Paradise View",
+                "description": "Crew placing a concrete drive at Paradise View",
+                "width": 500,
+                "height": 350,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-Paradise-View-grading-road-work1-1.webp",
+                "name": "Grading and road work at Paradise View",
+                "description": "Grading and road work at Paradise View",
+                "width": 1498,
+                "height": 1123,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-Paradise-View-grading-road-work2-1.webp",
+                "name": "Grading equipment and crew on road work at Paradise View",
+                "description": "Grading equipment and crew on road work at Paradise View",
+                "width": 1283,
+                "height": 1076,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-grading-aerial-1.webp",
+                "name": "Aerial view of a graded building site",
+                "description": "Aerial view of a graded building site",
+                "width": 1830,
+                "height": 1135,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/sub-d-Buildtech-Construction-Masters-photos-020-e1587967209835-1.webp",
+                "name": "Aerial view of subdivision grading",
+                "description": "Aerial view of subdivision grading",
+                "width": 1920,
+                "height": 1540,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-Mike-Corless-1.webp",
+                "name": "Earth scraper and a worker on a graded site",
+                "description": "Earth scraper and a worker on a graded site",
+                "width": 1600,
+                "height": 1200,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2020/04/Buildtech-Paradise-View-road-work-line-of-sight-1.webp",
+                "name": "Excavators and crew at a Paradise View road work site",
+                "description": "Excavators and crew at a Paradise View road work site",
+                "width": 1500,
+                "height": 1125,
+                "genre": "Engineering"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/cortez-before-scaled-2.webp",
+                "name": "Kitchen before remodel with open shelving and base cabinets",
+                "description": "Kitchen before remodel with open shelving and base cabinets",
+                "width": 1920,
+                "height": 1440,
+                "genre": "Kitchen & Bath"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/cortez-after-scaled-3.webp",
+                "name": "Kitchen after remodel with gray-green cabinets and wood-look flooring",
+                "description": "Kitchen after remodel with gray-green cabinets and wood-look flooring",
+                "width": 1920,
+                "height": 1215,
+                "genre": "Kitchen & Bath"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/mira-before-scaled-2.webp",
+                "name": "Kitchen before remodel with dated cabinets and an electric range",
+                "description": "Kitchen before remodel with dated cabinets and an electric range",
+                "width": 1920,
+                "height": 1329,
+                "genre": "Kitchen & Bath"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/mira-after-2.webp",
+                "name": "Kitchen after remodel with white cabinets and a gas range",
+                "description": "Kitchen after remodel with white cabinets and a gas range",
+                "width": 986,
+                "height": 620,
+                "genre": "Kitchen & Bath"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/wind-river-k-before-scaled-2.webp",
+                "name": "Kitchen before remodel with wood cabinets and tile countertops",
+                "description": "Kitchen before remodel with wood cabinets and tile countertops",
+                "width": 1920,
+                "height": 1468,
+                "genre": "Kitchen & Bath"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/wind-river-k-after-1.webp",
+                "name": "Kitchen after remodel with white cabinets and island seating",
+                "description": "Kitchen after remodel with white cabinets and island seating",
+                "width": 937,
+                "height": 667,
+                "genre": "Kitchen & Bath"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/cort-before-scaled-2.webp",
+                "name": "Bathroom before remodel with a walk-in shower",
+                "description": "Bathroom before remodel with a walk-in shower",
+                "width": 1920,
+                "height": 1391,
+                "genre": "Kitchen & Bath"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/cort-after-scaled-2.webp",
+                "name": "Bathroom after remodel with new tile and vanity",
+                "description": "Bathroom after remodel with new tile and vanity",
+                "width": 1920,
+                "height": 1417,
+                "genre": "Kitchen & Bath"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/wind-1.webp",
+                "name": "Renovated home interior with an open staircase and living area",
+                "description": "Renovated home interior with an open staircase and living area",
+                "width": 1000,
+                "height": 667,
+                "genre": "Trustee Sale Renovation"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/vista-ext-reno-1.webp",
+                "name": "Exterior of a renovated single-story home with a covered porch",
+                "description": "Exterior of a renovated single-story home with a covered porch",
+                "width": 1596,
+                "height": 1130,
+                "genre": "Trustee Sale Renovation"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/forney-1.webp",
+                "name": "Renovated home exterior with a detached garage",
+                "description": "Renovated home exterior with a detached garage",
+                "width": 1920,
+                "height": 1215,
+                "genre": "Trustee Sale Renovation"
+              },
+              {
+                "@type": "ImageObject",
+                "contentUrl": "https://buildtechsandiego.com/images/projects/2025/03/7th-ave-after-2-1.webp",
+                "name": "Renovated kitchen with white cabinets and granite counters, after completion",
+                "description": "Renovated kitchen with white cabinets and granite counters, after completion",
+                "width": 1200,
+                "height": 800,
+                "genre": "Trustee Sale Renovation"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "/contact": {
+      "rendered": {
+        "title": "Get a Free Quote | BuildTech Unlimited",
+        "lang": "en",
+        "meta": [
+          {
+            "name": "viewport",
+            "content": "width=device-width, initial-scale=1.0"
+          },
+          {
+            "name": "description",
+            "content": "Request a free quote from BuildTech Unlimited for custom homes, ADUs, remodels, and engineering across San Diego County."
+          },
+          {
+            "name": "description",
+            "content": "Explore BuildTech Unlimited’s residential, multifamily, and commercial construction services in San Diego, view homeowner testimonials, and request a free quote."
+          },
+          {
+            "property": "og:title",
+            "content": "Figma Make App"
+          },
+          {
+            "property": "og:description",
+            "content": "Explore BuildTech Unlimited’s residential, multifamily, and commercial construction services in San Diego, view homeowner testimonials, and request a free quote."
+          }
+        ],
+        "canonical": null,
+        "icons": [
+          {
+            "rel": "icon",
+            "href": "/favicon.png"
+          }
+        ],
+        "jsonLd": []
+      },
+      "raw": {
+        "title": "BuildTech Unlimited San Diego – Building Inspiring Spaces",
+        "lang": "en",
+        "meta": [
+          {
+            "name": "viewport",
+            "content": "width=device-width, initial-scale=1.0"
+          },
+          {
+            "name": "description",
+            "content": "BuildTech Unlimited, Inc. — construction, real estate development, and project management throughout San Diego County."
+          },
+          {
+            "name": "description",
+            "content": "Explore BuildTech Unlimited’s residential, multifamily, and commercial construction services in San Diego, view homeowner testimonials, and request a free quote."
+          },
+          {
+            "property": "og:title",
+            "content": "Figma Make App"
+          },
+          {
+            "property": "og:description",
+            "content": "Explore BuildTech Unlimited’s residential, multifamily, and commercial construction services in San Diego, view homeowner testimonials, and request a free quote."
+          }
+        ],
+        "canonical": null,
+        "icons": [
+          {
+            "rel": "icon",
+            "href": "/favicon.png"
+          }
+        ],
+        "jsonLd": []
+      }
+    }
+  },
+  "statuses": {
+    "/": 200,
+    "/about": 200,
+    "/about/": 200,
+    "/gallery": 307,
+    "/gallery/": 200,
+    "/contact": 200,
+    "/contact/": 200,
+    "/nonexistent": 200,
+    "/robots.txt": 200,
+    "/sitemap.xml": 200
+  }
+}
