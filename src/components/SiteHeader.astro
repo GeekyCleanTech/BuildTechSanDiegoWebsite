@@ -1,0 +1,160 @@
+---
+// Port of legacy/src/components/site/SiteHeader.tsx + ui/sheet.tsx (Radix Dialog → native <dialog>).
+import { Mail, Menu, Phone, X } from "@lucide/astro";
+import Button from "@/components/Button.astro";
+import { quoteHref } from "@/lib/site";
+import { isCurrent, navHref, navItems } from "@/lib/nav";
+
+interface Props {
+  pathname: string;
+}
+const { pathname } = Astro.props;
+const isHome = pathname === "/";
+
+// Off home the header is always solid; on home it starts transparent and the script below
+// switches it once scrollY > 24 (same as the React state).
+const solid = !isHome;
+const solidClass =
+  "border-b border-white/10 bg-navy/92 shadow-[0_8px_30px_rgba(4,18,31,.16)] backdrop-blur-xl";
+const topClass = "bg-gradient-to-b from-navy/75 to-transparent";
+---
+
+<header
+  class={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${solid ? solidClass : topClass}`}
+  data-site-header={isHome ? "home" : "page"}
+  data-solid-class={solidClass}
+  data-top-class={topClass}
+>
+  <div
+    class={`container-shell flex items-center justify-between transition-all ${solid ? "h-20" : "h-24"}`}
+  >
+    <a
+      href={isHome ? "#home" : "/#home"}
+      class="focus-ring shrink-0 rounded-md"
+      aria-label="BuildTech Unlimited home"
+    >
+      <img src="/images/header-logo.svg" alt="BuildTech Unlimited, Inc" class="h-[68px] w-auto sm:h-[76px]" />
+    </a>
+    <nav class="hidden items-center gap-5 xl:flex" aria-label="Primary navigation">
+      {
+        navItems.map((item) => (
+          <a
+            href={navHref(item, pathname)}
+            aria-current={isCurrent(item, pathname) ? "page" : undefined}
+            class="focus-ring rounded py-2 text-[11px] font-bold tracking-[.08em] text-white/85 transition-colors hover:text-gold"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href="tel:6196797051"
+        class="focus-ring inline-flex items-center gap-2 rounded py-2 font-heading text-sm font-bold text-white transition-colors hover:text-gold"
+      >
+        <Phone class="size-4" aria-hidden="true" />
+        619-679-7051
+      </a>
+      <Button href={quoteHref} variant="outlineGold" size="sm">GET A FREE QUOTE</Button>
+    </nav>
+    <Button
+      variant="ghostLight"
+      size="icon"
+      class="xl:hidden"
+      type="button"
+      aria-label="Open menu"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-trigger
+    >
+      <Menu aria-hidden="true" />
+    </Button>
+  </div>
+</header>
+<!-- Mobile Sheet. The script moves it to the end of <body>, like the Radix portal did. -->
+<dialog
+  id="mobile-menu"
+  aria-labelledby="mobile-menu-title"
+  class="fixed inset-0 m-0 size-full max-h-none max-w-none overflow-visible bg-transparent p-0 backdrop:bg-transparent"
+  data-mobile-menu
+>
+  <div class="fixed inset-0 z-[70] bg-navy/70 backdrop-blur-sm" data-sheet-overlay></div>
+  <div
+    class="fixed inset-y-0 right-0 z-[80] w-[min(88vw,420px)] border-l border-white/10 bg-navy p-7 shadow-2xl outline-none"
+    data-sheet-panel
+  >
+    <h2 id="mobile-menu-title" class="sr-only">Navigation menu</h2>
+    <div class="flex h-full flex-col pt-12">
+      <nav class="flex flex-col" aria-label="Mobile navigation">
+        {
+          navItems.map((item, index) => (
+            <a
+              href={navHref(item, pathname)}
+              aria-current={isCurrent(item, pathname) ? "page" : undefined}
+              class="focus-ring border-b border-white/10 py-5 font-heading text-lg font-bold text-white transition-colors hover:text-gold"
+              data-sheet-close
+            >
+              <span class="mr-4 text-xs text-gold">0{index + 1}</span>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+      <Button href={quoteHref} class="mt-10 w-full">
+        <Mail aria-hidden="true" />
+        GET A FREE QUOTE
+      </Button>
+      <a
+        href="tel:6196797051"
+        class="focus-ring mt-auto mb-3 self-start rounded font-heading text-xl font-bold text-white"
+      >
+        619-679-7051
+      </a>
+    </div>
+    <button
+      type="button"
+      class="focus-ring absolute top-6 right-6 grid size-11 place-items-center rounded-xl text-white transition-colors hover:bg-white/10 hover:text-gold"
+      data-sheet-close
+    >
+      <X />
+      <span class="sr-only">Close menu</span>
+    </button>
+  </div>
+</dialog>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  if (header?.dataset.siteHeader === "home") {
+    const bar = header.firstElementChild as HTMLElement;
+    const solidTokens = header.dataset.solidClass!.split(" ");
+    const topTokens = header.dataset.topClass!.split(" ");
+    const update = () => {
+      const solid = window.scrollY > 24;
+      for (const t of solidTokens) header.classList.toggle(t, solid);
+      for (const t of topTokens) header.classList.toggle(t, !solid);
+      bar.classList.toggle("h-20", solid);
+      bar.classList.toggle("h-24", !solid);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+  }
+
+  const dialog = document.querySelector<HTMLDialogElement>("[data-mobile-menu]");
+  const trigger = document.querySelector<HTMLButtonElement>("[data-menu-trigger]");
+  if (dialog && trigger) {
+    document.body.append(dialog);
+    trigger.addEventListener("click", () => {
+      dialog.showModal();
+      trigger.setAttribute("aria-expanded", "true");
+    });
+    dialog.addEventListener("close", () => {
+      trigger.setAttribute("aria-expanded", "false");
+      trigger.focus();
+    });
+    // SheetClose: nav links and the X close the sheet; so does a click on the overlay.
+    dialog.addEventListener("click", (event) => {
+      const target = event.target as Element;
+      if (target.closest("[data-sheet-close]") || target.matches("[data-sheet-overlay]")) dialog.close();
+    });
+  }
+</script>

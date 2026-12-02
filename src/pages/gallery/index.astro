@@ -1,15 +1,19 @@
 ---
-import "../../styles/global.css";
+import Layout from "@/layouts/Layout.astro";
+import { GALLERY_JSON_LD_ID, GALLERY_SEO, galleryJsonLd } from "@/data/gallerySeo";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/favicon.png" />
-    <title>Project Gallery | BuildTech Unlimited San Diego</title>
-  </head>
-  <body>
-    <!-- TODO Phase 2/3: port legacy/src/pages/GalleryPage.tsx -->
-  </body>
-</html>
+<Layout
+  title={GALLERY_SEO.title}
+  description={GALLERY_SEO.description}
+  canonical={GALLERY_SEO.canonical}
+  ogType="website"
+  ogImage={GALLERY_SEO.ogImage}
+  twitterCard="summary_large_image"
+  jsonLd={galleryJsonLd()}
+  jsonLdId={GALLERY_JSON_LD_ID}
+>
+  <main id="gallery-main">
+    <!-- TODO Phase 3: port legacy/src/pages/GalleryPage.tsx -->
+  </main>
+</Layout>

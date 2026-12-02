@@ -151,6 +151,28 @@
     animation: lb-out 120ms ease-in forwards;
   }
 }
+/* Mobile menu (native <dialog> in SiteHeader.astro): lock page scroll like Radix did, slide the panel in. */
+html:has(dialog[data-mobile-menu][open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[data-mobile-menu][open] [data-sheet-overlay] {
+    animation: sheet-fade 200ms ease-out;
+  }
+  dialog[data-mobile-menu][open] [data-sheet-panel] {
+    animation: sheet-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+}
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateX(100%);
+  }
+}
 @keyframes lb-in {
   from {
     opacity: 0;

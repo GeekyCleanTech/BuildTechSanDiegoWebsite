@@ -1,0 +1,53 @@
+---
+import SEO, { type Props as SEOProps } from "@/components/SEO.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import interUrl from "@/assets/fonts/inter-latin-variable.woff2?url";
+import montserratUrl from "@/assets/fonts/montserrat-latin-700.woff2?url";
+import "@/styles/global.css";
+
+export interface Props extends SEOProps {
+  /** Wraps header + page + footer in a div with these classes (About: "about-page bg-offwhite text-slate"). */
+  wrapperClass?: string;
+  /** Overrides the path used for nav hrefs / aria-current (defaults to the normalised URL path). */
+  pathname?: string;
+}
+
+const { wrapperClass, pathname: pathnameProp, ...seo } = Astro.props;
+
+// build.format "preserve" builds about.astro as /about.html and gallery/index.astro as /gallery/index.html;
+// normalise to the served URL forms that lib/nav.ts expects: "/", "/about", "/gallery/", "/contact".
+const pathname =
+  pathnameProp ??
+  (Astro.url.pathname.replace(/\.html$/, "").replace(/(^|\/)index$/, "$1") || "/");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={montserratUrl} as="font" type="font/woff2" crossorigin />
+    <SEO {...seo} />
+    <slot name="head" />
+  </head>
+  <body>
+    {
+      wrapperClass ? (
+        <div class={wrapperClass}>
+          <SiteHeader pathname={pathname} />
+          <slot />
+          <SiteFooter pathname={pathname} />
+        </div>
+      ) : (
+        <>
+          <SiteHeader pathname={pathname} />
+          <slot />
+          <SiteFooter pathname={pathname} />
+        </>
+      )
+    }
+  </body>
+</html>

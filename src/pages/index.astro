@@ -1,15 +1,15 @@
 ---
-import "../styles/global.css";
+import Layout from "@/layouts/Layout.astro";
+// Approved description for / and /about: the legacy site.json text (fixes the duplicate descriptions).
+const SITE_DESCRIPTION =
+  "Explore BuildTech Unlimited’s residential, multifamily, and commercial construction services in San Diego, view homeowner testimonials, and request a free quote.";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/favicon.png" />
-    <title>BuildTech Unlimited San Diego – Building Inspiring Spaces</title>
-  </head>
-  <body>
-    <!-- TODO Phase 2/3: port legacy/src/pages/HomePage.tsx -->
-  </body>
-</html>
+<Layout
+  title="BuildTech Unlimited San Diego – Building Inspiring Spaces"
+  description={SITE_DESCRIPTION}
+>
+  <main id="home-main">
+    <!-- TODO Phase 3: port legacy/src/pages/HomePage.tsx -->
+  </main>
+</Layout>
