@@ -1,0 +1,8 @@
+# Cloudflare Workers static-assets redirects (copied to dist/ by Astro).
+# Format: <from> <to> <status>. Use 301 for permanent moves.
+#
+# The Astro migration kept every page URL (/, /about, /gallery/, /contact), so no
+# redirects are needed today. Trailing-slash variants (/about/ -> /about,
+# /gallery -> /gallery/) are handled automatically by Cloudflare's html_handling.
+# Add a 301 here for any URL that is renamed or removed later, e.g.:
+# /old-page /new-page 301

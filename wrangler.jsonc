@@ -7,8 +7,8 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // Client-side routes (/about, etc.) are served by index.html instead of 404ing.
-    "not_found_handling": "single-page-application",
+    // Astro emits one HTML file per page; unknown paths get dist/404.html with HTTP 404.
+    "not_found_handling": "404-page",
     // Only API calls invoke the Worker; every other request is served straight from static assets.
     "run_worker_first": ["/api/*"]
   },

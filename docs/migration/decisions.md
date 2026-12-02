@@ -1,0 +1,20 @@
+# Migration decisions log
+
+Calls made during the Astro migration. "Owner" = approved by the site owner; "Agent" = made on our own, open to review.
+
+| # | Decision | Who | Why |
+|---|---|---|---|
+| 1 | Retire Figma Make; old Vite app kept under `legacy/` until QA sign-off | Owner | Astro replaces the Make toolchain |
+| 2 | Gallery photos, srcset variants, og:image, favicon, videos and posters keep their exact `public/` URLs; astro:assets is not used for them | Owner | URLs are in JSON-LD, og tags, image search and `_headers` cache rules |
+| 3 | Unknown URLs return a real 404 (`404.astro` + `not_found_handling: "404-page"`) instead of the homepage with 200 | Owner | Soft 404s hurt SEO |
+| 4 | Fix `og:title` "Figma Make App" → each page's own title; one description per page using existing copy (home/about: site.json text, contact: its own) | Owner | Live-site bugs; no new copy written |
+| 5 | No new canonical tags (only `/gallery/` had one; kept). `site` stays `https://buildtechsandiego.com` | Agent | Matches existing canonical/JSON-LD; adding canonicals to a domain not yet confirmed as serving this site is risky |
+| 6 | `build.format: 'preserve'` → `about.html`, `contact.html`, `gallery/index.html` | Agent | Keeps `/about`, `/contact`, `/gallery/` canonical forms; non-canonical variants 307 via Cloudflare `html_handling` (platform behaviour, not 301) |
+| 7 | Added `robots.txt` (allow all + sitemap) and `@astrojs/sitemap` (4 URLs, 404 excluded) | Agent (in approved plan) | Today both return the SPA HTML shell; Lighthouse SEO fails `robots-txt` |
+| 8 | 404 page: new heading/copy in existing style, `noindex` | Agent | No 404 existed before |
+| 9 | Footer year computed at build time | Agent | Static output; rebuild on each deploy |
+| 10 | Mobile menu: native `<dialog>` replaces Radix Sheet; adds a slide-in (off under reduced motion) | Agent | No React needed; legacy had no animation |
+| 11 | Logos and decorative images stay in `public/` (not astro:assets) | Agent | Avoids URL churn; files are already optimized svg/webp/avif |
+| 12 | pnpm stays the package manager (`pnpm-lock.yaml`); `npm run build` still works | Agent | Workers Builds builds the branch successfully with it |
+| 13 | No env var renames | Agent | No `VITE_*` / `import.meta.env` in source; Worker runtime vars unchanged |
+| 14 | `public/_redirects` added with no rules | Agent | No page URL changed; file documents where future 301s go |
