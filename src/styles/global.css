@@ -151,6 +151,22 @@
     animation: lb-out 120ms ease-in forwards;
   }
 }
+/* Phase 4 entrance animations. Start states apply only with `motion-ok` (set in Layout.astro's
+   head when JS runs and motion is allowed); scripts set data-anim once an element is handled. */
+.motion-ok [data-island="hero-entrance"] {
+  animation: hero-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.motion-ok [data-island="fade-up"]:not([data-anim="in"]),
+.motion-ok [data-island="reveal"]:not([data-anim="in"]) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
 /* Mobile menu (native <dialog> in SiteHeader.astro): lock page scroll like Radix did, slide the panel in. */
 html:has(dialog[data-mobile-menu][open]) {
   overflow: hidden;

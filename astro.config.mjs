@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
+import react from "@astrojs/react";
 
 const SITE = "https://buildtechsandiego.com";
 
@@ -25,6 +26,8 @@ export default defineConfig({
       filter: (page) => SITEMAP_URLS.has(normalize(page)),
       serialize: (item) => ({ ...item, url: normalize(item.url) }),
     }),
+    // Only the gallery island (src/components/gallery/GalleryApp.tsx) uses React.
+    react(),
   ],
   vite: {
     plugins: [tailwindcss()],

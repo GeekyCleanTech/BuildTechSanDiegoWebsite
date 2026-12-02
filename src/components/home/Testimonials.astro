@@ -30,7 +30,6 @@ const testimonials = [
 const selectedIndex = 0;
 ---
 
-<!-- PHASE4: testimonials — Embla carousel on [data-embla-viewport] (container = its first child), options { align: "start", loop: true }. Prev/next buttons ([data-prev]/[data-next]) scrollPrev/scrollNext; ArrowLeft/ArrowRight keydown on the section scrollPrev/scrollNext. Dots ([data-dot]) scrollTo(index); on "select" and "reInit" set the selected dot to aria-selected="true" + "w-8 bg-gold", others aria-selected="false" + "w-2.5 bg-white/30 hover:bg-white/60". -->
 <section
   id="testimonials"
   class="section-space overflow-hidden bg-navy text-white"
@@ -94,3 +93,38 @@ const selectedIndex = 0;
     </div>
   </div>
 </section>
+
+<script>
+  import EmblaCarousel from "embla-carousel";
+
+  // Legacy Testimonials: useEmblaCarousel({ align: "start", loop: true }) on the viewport.
+  const ACTIVE = ["w-8", "bg-gold"];
+  const INACTIVE = ["w-2.5", "bg-white/30", "hover:bg-white/60"];
+
+  document.querySelectorAll<HTMLElement>('[data-island="testimonials"]').forEach((section) => {
+    const viewport = section.querySelector<HTMLElement>("[data-embla-viewport]");
+    if (!viewport) return;
+    const embla = EmblaCarousel(viewport, { align: "start", loop: true });
+    const dots = [...section.querySelectorAll<HTMLButtonElement>("[data-dot]")];
+
+    const updateSelection = () => {
+      const selected = embla.selectedScrollSnap();
+      dots.forEach((dot, index) => {
+        const on = index === selected;
+        dot.setAttribute("aria-selected", on ? "true" : "false");
+        dot.classList.remove(...(on ? INACTIVE : ACTIVE));
+        dot.classList.add(...(on ? ACTIVE : INACTIVE));
+      });
+    };
+    updateSelection();
+    embla.on("select", updateSelection).on("reInit", updateSelection);
+
+    dots.forEach((dot) => dot.addEventListener("click", () => embla.scrollTo(Number(dot.dataset.dot))));
+    section.querySelector("[data-prev]")?.addEventListener("click", () => embla.scrollPrev());
+    section.querySelector("[data-next]")?.addEventListener("click", () => embla.scrollNext());
+    section.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") embla.scrollPrev();
+      if (event.key === "ArrowRight") embla.scrollNext();
+    });
+  });
+</script>

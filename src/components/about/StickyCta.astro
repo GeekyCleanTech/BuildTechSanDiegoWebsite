@@ -8,9 +8,23 @@ import { quoteHref } from "@/lib/site";
   class="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/96 p-3 shadow-[0_-8px_30px_rgba(15,42,68,.14)] backdrop-blur md:hidden pointer-events-none translate-y-full transition-transform duration-300"
   data-island="sticky-cta"
 >
-  <!-- PHASE4: on load and on scroll (passive), show when scrollable > 0 && scrollY / (scrollHeight - innerHeight) >= 0.5: swap "pointer-events-none translate-y-full" for "translate-y-0"; hide again below 50%. Initial render (here) is the hidden state. Legacy rendered this after SiteFooter; here it sits before it (fixed position, no visual change). -->
   <Button href={quoteHref} class="w-full">
     <KeyRound />
     Get a Free Quote
   </Button>
 </div>
+
+<script>
+  // Legacy AboutPage: visible once scrolled at least halfway through the scrollable height.
+  const HIDDEN = ["pointer-events-none", "translate-y-full"];
+  document.querySelectorAll<HTMLElement>('[data-island="sticky-cta"]').forEach((bar) => {
+    const update = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const show = scrollable > 0 && window.scrollY / scrollable >= 0.5;
+      bar.classList.toggle("translate-y-0", show);
+      HIDDEN.forEach((c) => bar.classList.toggle(c, !show));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+  });
+</script>

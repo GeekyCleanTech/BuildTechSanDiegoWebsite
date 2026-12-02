@@ -36,16 +36,13 @@ const mediaClass =
         <div class={`${medium ? "aspect-[16/7]" : "aspect-video"} overflow-hidden bg-slate-100`}>
           {video ? (
             <>
-              <Fragment set:html="<!-- PHASE4: play only while >=25% in view (IntersectionObserver threshold .25; play().catch(()=>{}), pause when out); force el.muted = true. Under prefers-reduced-motion (also when it changes mid-session, legacy remounted via key): no autoplay, no loop, preload=&quot;none&quot;, never play (poster only). Static HTML below carries the motion variant's attributes (autoplay muted loop playsinline preload=metadata); Phase 4 decides how reduced-motion users avoid the autoplay before JS runs. -->" />
               <video
                 data-island="service-video"
                 role="img"
                 aria-label={video.label ?? alt}
-                autoplay
                 muted
-                loop
                 playsinline
-                preload="metadata"
+                preload="none"
                 poster={video.poster}
                 style={video.position ? { objectPosition: video.position } : undefined}
                 class={mediaClass}
@@ -85,3 +82,10 @@ const mediaClass =
     </div>
   </article>
 </Reveal>
+
+<script>
+  import { loopVideo } from "@/lib/motion";
+
+  // Static HTML is poster-only; playback starts only when visible and motion is allowed.
+  document.querySelectorAll<HTMLVideoElement>('video[data-island="service-video"]').forEach(loopVideo);
+</script>

@@ -7,7 +7,21 @@ interface Props {
 const { class: className = "", delay = 0 } = Astro.props;
 ---
 
-<!-- PHASE4: fade-up — on first entry into view (once, amount 0.2) animate from opacity 0, y 24px to opacity 1, y 0; duration 0.6s, delay from data-delay (s), ease cubic-bezier(0.22,1,0.36,1). Legacy ignores prefers-reduced-motion. Must stay visible without JS. -->
 <div class={className} data-island="fade-up" data-delay={delay}>
   <slot />
 </div>
+
+<script>
+  import { entrance } from "@/lib/motion";
+
+  // Legacy FadeUp: whileInView once, amount 0.2, 0.6s, ease [0.22, 1, 0.36, 1], y 24px.
+  // Legacy ignored prefers-reduced-motion; here reduced motion shows the settled state (no `motion-ok`).
+  document.querySelectorAll<HTMLElement>('[data-island="fade-up"]').forEach((el) =>
+    entrance(el, {
+      amount: 0.2,
+      duration: 600,
+      delay: Number(el.dataset.delay || 0) * 1000,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+    }),
+  );
+</script>

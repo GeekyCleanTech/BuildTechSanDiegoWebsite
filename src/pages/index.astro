@@ -1,5 +1,5 @@
 ---
-// Port of legacy/src/pages/HomePage.tsx. Interactive parts are rendered in their settled state (see PHASE4 comments).
+// Port of legacy/src/pages/HomePage.tsx. Interactive parts render their settled state; component scripts add behaviour.
 import { ArrowUpRight, Phone } from "@lucide/astro";
 import Layout from "@/layouts/Layout.astro";
 import Button from "@/components/Button.astro";
@@ -32,18 +32,18 @@ const SITE_DESCRIPTION =
       <div class="absolute inset-0 overflow-hidden">
         <video
           class="absolute inset-0 h-full w-full object-cover object-center"
-          autoplay
           muted
           loop
           playsinline
           aria-hidden="true"
+          data-island="hero-video"
         >
           <source src="/videos/hero-background.mp4" type="video/mp4" />
         </video>
         <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,28,46,.95)_0%,rgba(15,42,68,.74)_48%,rgba(15,42,68,.18)_100%),linear-gradient(0deg,rgba(8,28,46,.7)_0%,transparent_48%)]"></div>
       </div>
       <div class="container-shell relative z-10 pb-20 pt-40 md:pb-28">
-        <!-- PHASE4: hero-entrance — on page load animate from opacity 0, y 28px to opacity 1, y 0; duration 0.75s, ease cubic-bezier(0.22,1,0.36,1) (motion `animate`, not in-view). Legacy ignores prefers-reduced-motion. Must stay visible without JS. -->
+        {/* Entrance: CSS animation `hero-in` in global.css (legacy 0.75s, y 28px), gated on `.motion-ok`. */}
         <div class="max-w-4xl" data-island="hero-entrance">
           <p class="mb-7 flex items-center gap-4 text-sm font-semibold tracking-[.1em] text-white/80 sm:text-base">
             <span class="h-px w-10 bg-gold"></span>
@@ -168,3 +168,21 @@ const SITE_DESCRIPTION =
     </section>
   </main>
 </Layout>
+
+<script>
+  import { reducedMotionQuery } from "@/lib/motion";
+
+  // Hero background clip. Legacy autoplayed it unconditionally; it now starts only when motion is
+  // allowed (static HTML has no `autoplay`, so reduced-motion visitors see its first frame).
+  const hero = document.querySelector<HTMLVideoElement>('video[data-island="hero-video"]');
+  if (hero) {
+    const query = reducedMotionQuery();
+    const apply = () => {
+      hero.muted = true;
+      if (query.matches) hero.pause();
+      else hero.play().catch(() => {});
+    };
+    apply();
+    query.addEventListener("change", apply);
+  }
+</script>

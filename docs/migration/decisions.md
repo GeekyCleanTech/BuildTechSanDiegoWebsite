@@ -18,3 +18,7 @@ Calls made during the Astro migration. "Owner" = approved by the site owner; "Ag
 | 12 | pnpm stays the package manager (`pnpm-lock.yaml`); `npm run build` still works | Agent | Workers Builds builds the branch successfully with it |
 | 13 | No env var renames | Agent | No `VITE_*` / `import.meta.env` in source; Worker runtime vars unchanged |
 | 14 | `public/_redirects` added with no rules | Agent | No page URL changed; file documents where future 301s go |
+| 15 | Gallery is the only React island (`client:visible`); everything else is vanilla `<script>` (embla-carousel vanilla for testimonials) | Agent (in approved plan) | 1 of 22 components hydrated; home ships ~9 KB gzip JS instead of 190 KB |
+| 16 | Reduced motion now honoured everywhere: Home FadeUp, Counter and hero entrance no longer animate; no video autoplays (hero video included) | Agent | Legacy ignored the setting on Home only; accessibility fix, same visual end state |
+| 17 | Videos ship poster-only in static HTML; a script starts playback when visible and motion is allowed | Agent | No autoplay without JS or under reduced motion |
+| 18 | Contact form: focus moves to the first server-error field, the success panel, or Name after "send another" | Agent | Small a11y improvement over legacy |

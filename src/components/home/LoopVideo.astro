@@ -10,7 +10,6 @@ interface Props {
 const { webm, mp4, poster, label, class: className } = Astro.props;
 ---
 
-<!-- PHASE4: loop-video — static markup is the TSX reduced-motion branch (no autoplay/loop, preload="none", poster), which is what the baseline shows. When motion is allowed, switch to the TSX default: autoplay, loop, preload="metadata", el.muted = true, then play when >=25% visible and pause when it leaves (IntersectionObserver, threshold 0.25). Re-apply if the prefers-reduced-motion preference changes (legacy remounts the element). -->
 <video
   role="img"
   aria-label={label}
@@ -24,3 +23,9 @@ const { webm, mp4, poster, label, class: className } = Astro.props;
   <source src={webm} type="video/webm" />
   <source src={mp4} type="video/mp4" />
 </video>
+
+<script>
+  import { loopVideo } from "@/lib/motion";
+
+  document.querySelectorAll<HTMLVideoElement>('video[data-island="loop-video"]').forEach(loopVideo);
+</script>
