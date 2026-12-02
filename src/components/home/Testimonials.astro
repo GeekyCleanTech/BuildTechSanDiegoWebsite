@@ -1,0 +1,96 @@
+---
+// Port of Testimonials in legacy/src/pages/HomePage.tsx, rendered on the first slide.
+import { ArrowLeft, ArrowRight } from "@lucide/astro";
+import Button from "@/components/Button.astro";
+import FadeUp from "@/components/home/FadeUp.astro";
+import { cn } from "@/lib/utils";
+
+const testimonials = [
+  {
+    name: "Alexis & Shane",
+    project: "Complete Renovation",
+    text: "We hired Mike Corless & BuildTech to remodel an older home we purchased last year, which was in very bad shape. We brought Mike in during our escrow to advise us what the home would require to make it “more up to date” yet not compromise some of the “retro” flavor we both fell in love with. To say Mike was patient is an understatement! We had never been involved in such a huge project before. Mike had a natural ability to understand our needs and found a way to complete our project at a reasonable budget and on time, even when we got in our own way!",
+  },
+  {
+    name: "Graeme Ing",
+    project: "New Home",
+    text: "We spent a long time looking at every development in North County and Paradise View is by far the best. If you want a custom home fully-loaded, with fantastic attention to detail (Mike’s attention to detail is legendary) buy one. We did and we love our home!",
+  },
+  {
+    name: "Terry S",
+    project: "New Home + Remodel",
+    text: "Mike Corless and his company BuildTech Unlimited, Inc. is by far one of the most efficient, personable, and professional building companies in San Diego County. Mike designed a gorgeous home, helped with financing, and with his team of professionals built a dramatic new home along with a total remodel of another home on the same property. Scheduling, quality and functionality far exceeded my expectations!",
+  },
+  {
+    name: "Marta & Rob Gomez",
+    project: "Renovation",
+    text: "Mike Corless has been a godsend to us. We found a bank owned house near our daughter and oldest son. It needed much renovation: new siding, painting inside and out, kitchen modification, and damaged interior doors replaced. Mike regularly communicated and made the whole process seamless. He truly goes the extra mile!",
+  },
+];
+const selectedIndex = 0;
+---
+
+<!-- PHASE4: testimonials — Embla carousel on [data-embla-viewport] (container = its first child), options { align: "start", loop: true }. Prev/next buttons ([data-prev]/[data-next]) scrollPrev/scrollNext; ArrowLeft/ArrowRight keydown on the section scrollPrev/scrollNext. Dots ([data-dot]) scrollTo(index); on "select" and "reInit" set the selected dot to aria-selected="true" + "w-8 bg-gold", others aria-selected="false" + "w-2.5 bg-white/30 hover:bg-white/60". -->
+<section
+  id="testimonials"
+  class="section-space overflow-hidden bg-navy text-white"
+  aria-labelledby="testimonials-title"
+  data-island="testimonials"
+>
+  <div class="container-shell">
+    <FadeUp class="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+      <div>
+        <h2 id="testimonials-title" class="section-title mt-4 text-white">What Home Owners Say</h2>
+      </div>
+      <div class="flex gap-3">
+        <Button variant="outlineLight" size="icon" aria-label="Previous testimonial" data-prev>
+          <ArrowLeft />
+        </Button>
+        <Button variant="outlineLight" size="icon" aria-label="Next testimonial" data-next>
+          <ArrowRight />
+        </Button>
+      </div>
+    </FadeUp>
+    <div class="overflow-hidden" data-embla-viewport>
+      <div class="-ml-5 flex">
+        {
+          testimonials.map((t) => (
+            <div class="min-w-0 flex-[0_0_100%] pl-5 md:flex-[0_0_66.666%] xl:flex-[0_0_50%]">
+              <article class="flex h-full min-h-[380px] flex-col rounded-xl border border-white/12 bg-white/[.07] p-7 shadow-2xl backdrop-blur-sm sm:p-10">
+                <div class="mb-8 text-6xl font-bold leading-none text-gold" aria-hidden="true">
+                  “
+                </div>
+                <blockquote class="flex-1 text-base leading-relaxed text-white/82 sm:text-[17px]">
+                  {t.text}
+                </blockquote>
+                <footer class="mt-8 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
+                  <cite class="font-heading text-lg font-bold not-italic text-white">{t.name}</cite>
+                  <span class="rounded-full bg-gold px-3 py-1 text-[10px] font-bold uppercase tracking-[.12em] text-navy">
+                    {t.project}
+                  </span>
+                </footer>
+              </article>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class="mt-8 flex justify-center gap-2" role="tablist" aria-label="Choose testimonial">
+      {
+        testimonials.map((_, index) => (
+          <button
+            type="button"
+            role="tab"
+            aria-label={`Go to testimonial ${index + 1}`}
+            aria-selected={index === selectedIndex ? "true" : "false"}
+            class={cn(
+              "focus-ring h-2.5 rounded-full transition-all",
+              index === selectedIndex ? "w-8 bg-gold" : "w-2.5 bg-white/30 hover:bg-white/60",
+            )}
+            data-dot={index}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

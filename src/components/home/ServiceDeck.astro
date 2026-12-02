@@ -1,0 +1,150 @@
+---
+// Port of ServiceDeck in legacy/src/pages/HomePage.tsx, rendered on slide 1.
+import { ArrowLeft, ArrowRight, Check } from "@lucide/astro";
+import Button from "@/components/Button.astro";
+import { cn } from "@/lib/utils";
+
+// Slide backgrounds are decorative. `mobile` / `desktop` are object-position focal points:
+// the slide is portrait on phones and wide on desktop, so object-cover trims different edges.
+const services = [
+  {
+    title: "Design & Build",
+    items: ["Custom Homes", "ADU Companion Unit", "Large Renovations", "Unique Projects"],
+    image: {
+      src: "/images/service-design-build.webp",
+      width: 1200,
+      height: 896,
+      mobile: "48% 50%",
+      desktop: "50% 36%",
+    },
+  },
+  {
+    title: "Project Management",
+    items: ["In-Fill Subdivisions", "Apartment Buildings", "Budgeting & Scheduling"],
+    image: {
+      // Low-resolution source (438x324); the overlay and browser smoothing carry it.
+      src: "/images/service-project-management.webp",
+      width: 438,
+      height: 324,
+      mobile: "40% 45%",
+      desktop: "50% 40%",
+    },
+  },
+  {
+    title: "Build From Your Plans",
+    items: ["New Construction", "Renovations", "Tenant Improvements"],
+    image: {
+      src: "/images/service-build-from-plans.webp",
+      width: 1200,
+      height: 896,
+      mobile: "42% 45%",
+      desktop: "50% 45%",
+    },
+  },
+  {
+    title: "Engineering",
+    items: ["Grading & Earthwork", "Underground Utilities", "Erosion Control", "Road Construction"],
+    image: {
+      src: "/images/service-engineering.webp",
+      width: 1515,
+      height: 688,
+      mobile: "10% 50%",
+      desktop: "50% 50%",
+    },
+  },
+];
+const total = services.length;
+const active = 0;
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<!-- PHASE4: service-deck — native scroll-snap track ([data-track]); active index = round(scrollLeft / clientWidth), updated on scroll via rAF. goTo(i): wrap (i + total) % total, track.scrollTo({ left: i * clientWidth, behavior: reduced motion ? "auto" : "smooth" }). Dots ([data-dot]) goTo(index); active dot gets aria-current="true" and inner span "w-6 bg-gold" (others: no aria-current, "w-2.5 bg-white/35"). Prev/next buttons goTo(active ∓ 1). ArrowLeft/ArrowRight keydown on the region: preventDefault + goTo(active ∓ 1). -->
+<div
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="Our services"
+  class="relative overflow-hidden rounded-xl bg-navy text-white shadow-[0_22px_50px_rgba(15,42,68,.13)]"
+  data-island="service-deck"
+>
+  <div class="absolute inset-x-0 top-0 z-10 h-1 bg-gold"></div>
+  <div
+    tabindex="0"
+    aria-live="polite"
+    class="focus-ring flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    data-track
+  >
+    {
+      services.map((s, index) => (
+        <div
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${index + 1} of ${total}`}
+          class="relative isolate flex min-h-[34rem] w-full shrink-0 snap-center flex-col justify-center overflow-hidden bg-navy p-8 pt-12 sm:min-h-[30rem] sm:p-12 lg:min-h-[36rem] lg:p-16"
+        >
+          <img
+            src={s.image.src}
+            alt=""
+            aria-hidden="true"
+            width={s.image.width}
+            height={s.image.height}
+            loading={index === 0 ? "eager" : "lazy"}
+            decoding="async"
+            draggable="false"
+            style={`--pos-m: ${s.image.mobile}; --pos-d: ${s.image.desktop}`}
+            class="absolute inset-0 -z-20 h-full w-full select-none object-cover [object-position:var(--pos-m)] sm:[object-position:var(--pos-d)]"
+          />
+          {/* Phones/tablets: text spans the slide, so darken evenly. Desktop: fade from the text side. */}
+          <div class="absolute inset-0 -z-10 bg-navy/80 lg:hidden" />
+          <div class="absolute inset-0 -z-10 hidden bg-gradient-to-r from-navy/90 via-navy/70 to-navy/35 lg:block" />
+          <div class="max-w-xl">
+            <p class="font-heading text-sm font-bold tracking-[.18em] text-gold">
+              {pad(index + 1)} / {pad(total)}
+            </p>
+            <div class="mt-5 h-1 w-14 bg-gold" />
+            <h3 class="mt-6 break-words font-heading text-4xl font-bold leading-[1.05] tracking-[-.02em] sm:text-5xl lg:text-6xl">
+              {s.title}
+            </h3>
+            <ul class="mt-8 space-y-4 sm:space-y-5">
+              {s.items.map((item) => (
+                <li class="flex gap-4 text-lg leading-snug text-white sm:text-xl">
+                  <Check class="mt-1 size-5 shrink-0 text-gold" stroke-width={2.5} aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <div class="flex items-center justify-between gap-4 border-t border-white/10 px-6 py-4 sm:px-12 lg:px-16">
+    <div class="-ml-2 flex items-center">
+      {
+        services.map((_, index) => (
+          <button
+            type="button"
+            aria-label={`Go to slide ${index + 1}`}
+            aria-current={index === active ? "true" : undefined}
+            class="focus-ring grid h-9 w-9 place-items-center rounded-full"
+            data-dot={index}
+          >
+            <span
+              class={cn(
+                "h-2.5 rounded-full transition-all duration-300 motion-reduce:transition-none",
+                index === active ? "w-6 bg-gold" : "w-2.5 bg-white/35",
+              )}
+            />
+          </button>
+        ))
+      }
+    </div>
+    <div class="flex gap-3">
+      <Button type="button" variant="outlineLight" size="icon" aria-label="Previous service" data-prev>
+        <ArrowLeft aria-hidden="true" />
+      </Button>
+      <Button type="button" variant="outlineLight" size="icon" aria-label="Next service" data-next>
+        <ArrowRight aria-hidden="true" />
+      </Button>
+    </div>
+  </div>
+</div>

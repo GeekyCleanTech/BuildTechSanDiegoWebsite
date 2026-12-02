@@ -1,0 +1,18 @@
+---
+// Port of Counter in legacy/src/pages/HomePage.tsx, rendered at its final value.
+interface Props {
+  value: number;
+  label: string;
+}
+const { value, label } = Astro.props;
+---
+
+<!-- PHASE4: counter — when in view (once, amount 0.7) count up from 0 to data-value over 1200ms with easeOutCubic (1 - (1 - p)^3), rounding each frame (rAF). Legacy ignores prefers-reduced-motion. -->
+<div class="border-l border-slate-200 pl-4 first:border-l-0 first:pl-0 sm:pl-5" data-island="counter" data-value={value}>
+  <div class="font-heading text-[clamp(2.2rem,5vw,3.5rem)] font-bold leading-none tracking-[-0.02em] text-navy">
+    <span data-counter-value>{value}</span><span class="text-gold">+</span>
+  </div>
+  <p class="mt-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500 sm:text-xs sm:tracking-[0.16em]">
+    {label}
+  </p>
+</div>

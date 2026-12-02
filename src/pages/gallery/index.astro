@@ -1,6 +1,9 @@
 ---
+import { Mail, Phone } from "@lucide/astro";
 import Layout from "@/layouts/Layout.astro";
+import Button from "@/components/Button.astro";
 import { GALLERY_JSON_LD_ID, GALLERY_SEO, galleryJsonLd } from "@/data/gallerySeo";
+import { phoneDisplay, phoneHref, quoteHref } from "@/lib/site";
 ---
 
 <Layout
@@ -13,7 +16,88 @@ import { GALLERY_JSON_LD_ID, GALLERY_SEO, galleryJsonLd } from "@/data/gallerySe
   jsonLd={galleryJsonLd()}
   jsonLdId={GALLERY_JSON_LD_ID}
 >
-  <main id="gallery-main">
-    <!-- TODO Phase 3: port legacy/src/pages/GalleryPage.tsx -->
+  <main>
+    <section class="bg-white pt-32 pb-10 md:pt-40 md:pb-14" aria-labelledby="gallery-title">
+      <div class="container-shell">
+        <div class="mb-8 h-1 w-14 bg-gold"></div>
+        <h1 id="gallery-title" class="section-title text-navy">Our Work</h1>
+        <p class="mt-6 max-w-[34rem] text-lg text-slate-600">
+          Thirty-five years of custom homes, ADUs, remodels, and engineering across San Diego
+          County.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Button href={quoteHref} size="lg">
+            <Mail aria-hidden="true" />
+            GET A FREE QUOTE
+          </Button>
+          <a
+            href={phoneHref}
+            class="gallery-focus inline-flex items-center gap-2 rounded font-heading text-lg font-bold text-navy hover:text-steel"
+          >
+            <Phone class="size-5" aria-hidden="true" />
+            {phoneDisplay}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div data-island="gallery-app"><!-- PHASE4: React island GalleryApp (FilterBar+GalleryGrid+Lightbox, ?cat= via URLSearchParams/pushState/popstate, heading changes per category) --></div>
+    {
+      /* PHASE4 boundary note (not emitted). In legacy GalleryPage.tsx the region between FilterBar and
+         Lightbox is one contiguous block driven by the same ?cat state, so it is all inside the island:
+         1. <FilterBar active onSelect /> (sticky top-20; must share a parent with the grid section or
+            `position: sticky` stops at the wrapper's bottom edge).
+         2. <section class="container-shell py-10 md:py-14" aria-labelledby="gallery-heading">
+              <div class="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h2 id="gallery-heading" class="font-heading text-2xl font-bold text-navy">{heading}</h2>
+                <p class="text-sm text-slate-600">{visible.length} of {PHOTOS.length} photos</p>
+              </div>
+              <p role="status" class="sr-only">Showing {visible.length} of {PHOTOS.length} photos: {heading}</p>
+              <GalleryGrid photos={PHOTOS} visibleIds filterKey={active ?? (unknownCat ? `x:${rawCat}` : "all")} onOpen />
+              {visible.length === 0 && (
+                <div class="mx-auto max-w-md rounded-2xl border border-slate-200 bg-slate-50 px-6 py-12 text-center">
+                  <p class="font-heading text-xl font-bold text-navy">No photos in this category</p>
+                  <p class="mt-2 text-slate-600">We couldn&apos;t find a project type called &ldquo;{rawCat}&rdquo;. Pick one of the filters above, or view every photo.</p>
+                  <Button class="mt-6" onClick={() => selectCategory(null)}>SHOW ALL PHOTOS</Button>
+                </div>
+              )}
+            </section>
+         3. <Lightbox photos={visible} openId onNavigate onClose returnFocusRef /> (legacy rendered it after
+            SiteFooter; it is a fixed overlay).
+         heading = unknownCat ? "No matching category" : active ? categoryLabel(active) : "All projects";
+         active = isCategorySlug(cat) ? cat : null; unknownCat = cat !== null && cat !== "all" && !active.
+         Static/SSR output must show the no-param state: "All projects", "44 of 44 photos", all 44 <li>.
+      */
+    }
+
+    <section id="contact" class="bg-navy py-20 text-white md:py-24">
+      <div
+        class="container-shell flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between"
+      >
+        <div class="max-w-xl">
+          <h2
+            class="font-heading text-[clamp(1.9rem,4vw,2.75rem)] leading-[1.1] font-bold tracking-[-.02em]"
+          >
+            Have a project in mind?
+          </h2>
+          <p class="mt-4 text-lg text-white/80">
+            Tell us what you're planning and ask for a free quote.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Button href={quoteHref} size="lg">
+            <Mail aria-hidden="true" />
+            GET A FREE QUOTE
+          </Button>
+          <a
+            href={phoneHref}
+            class="focus-ring inline-flex items-center gap-2 rounded font-heading text-xl font-bold text-white hover:text-gold"
+          >
+            <Phone class="size-5" aria-hidden="true" />
+            {phoneDisplay}
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 </Layout>

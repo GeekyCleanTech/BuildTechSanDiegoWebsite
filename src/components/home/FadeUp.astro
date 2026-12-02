@@ -1,0 +1,13 @@
+---
+// Port of FadeUp in legacy/src/pages/HomePage.tsx, rendered in its settled (fully visible) state.
+interface Props {
+  class?: string;
+  delay?: number;
+}
+const { class: className = "", delay = 0 } = Astro.props;
+---
+
+<!-- PHASE4: fade-up — on first entry into view (once, amount 0.2) animate from opacity 0, y 24px to opacity 1, y 0; duration 0.6s, delay from data-delay (s), ease cubic-bezier(0.22,1,0.36,1). Legacy ignores prefers-reduced-motion. Must stay visible without JS. -->
+<div class={className} data-island="fade-up" data-delay={delay}>
+  <slot />
+</div>

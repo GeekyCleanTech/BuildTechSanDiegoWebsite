@@ -1,0 +1,13 @@
+---
+// Port of Reveal in legacy/src/pages/AboutPage.tsx. Rendered in its settled state (fully visible).
+interface Props {
+  class?: string;
+  delay?: number;
+}
+const { class: className, delay = 0 } = Astro.props;
+---
+
+<div class={className} data-island="reveal" data-reveal-delay={delay}>
+  <!-- PHASE4: fade-up on first view (from opacity 0, y 24px; 0.3s easeOut, delay = data-reveal-delay s; viewport once, amount 0.2). Skip entirely under prefers-reduced-motion. -->
+  <slot />
+</div>

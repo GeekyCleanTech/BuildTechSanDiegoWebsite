@@ -1,8 +1,160 @@
 ---
+import {
+  ArrowRight,
+  BadgeCheck,
+  Building2,
+  Check,
+  ClipboardList,
+  ExternalLink,
+  HardHat,
+  MapPin,
+  Ruler,
+  ShieldCheck,
+  Store,
+  Wrench,
+} from "@lucide/astro";
 import Layout from "@/layouts/Layout.astro";
+import Button from "@/components/Button.astro";
+import { quoteHref } from "@/lib/site";
+import Reveal from "@/components/about/Reveal.astro";
+import SectionHeader from "@/components/about/SectionHeader.astro";
+import TimelineStep from "@/components/about/TimelineStep.astro";
+import ServiceCard from "@/components/about/ServiceCard.astro";
+import StatTile from "@/components/about/StatTile.astro";
+import CTABand from "@/components/about/CTABand.astro";
+import StickyCta from "@/components/about/StickyCta.astro";
+
 // Approved description for / and /about: the legacy site.json text (fixes the duplicate descriptions).
 const SITE_DESCRIPTION =
   "Explore BuildTech Unlimited’s residential, multifamily, and commercial construction services in San Diego, view homeowner testimonials, and request a free quote.";
+
+const timeline = [
+  {
+    number: "01",
+    icon: Wrench,
+    title: "Tradesperson",
+    text: "Hands-on in electrical, framing, concrete and finish carpentry across San Diego job sites.",
+  },
+  {
+    number: "02",
+    icon: HardHat,
+    title: "Builder",
+    text: "Grew into design-build, managing crews, subcontractors, permits and schedules.",
+  },
+  {
+    number: "03",
+    icon: Building2,
+    title: "President, BuildTech Unlimited",
+    text: "250+ homes, 300+ renovations and 9 subdivisions delivered across San Diego County.",
+  },
+];
+
+const primaryServices = [
+  {
+    image: "/images/home-02.jpg",
+    // Remove this `video` entry to roll back to the static photo above.
+    video: {
+      webm: "/images/custom-homes.webm",
+      mp4: "/images/custom-homes.mp4",
+      poster: "/images/custom-homes-poster.jpg",
+    },
+    alt: "BuildTech custom home completed in San Diego County",
+    title: "Custom Homes",
+    text: "Ground-up design-build homes, from semi-custom subdivisions to one-of-a-kind canyon estates.",
+  },
+  {
+    image: "/images/home-03.jpg",
+    // Remove this `video` entry to roll back to the static photo above.
+    video: {
+      webm: "/images/adu-income-properties.webm",
+      mp4: "/images/adu-income-properties.mp4",
+      poster: "/images/adu-income-properties-poster.jpg",
+    },
+    alt: "BuildTech residential property in San Diego County",
+    title: "ADUs & Income Properties",
+    text: "Detached, attached and garage-conversion ADUs plus multi-family — permit to keys.",
+  },
+  {
+    image: "/images/buildtech-framing.jpg",
+    // Remove this `video` entry to roll back to the static photo above.
+    video: {
+      webm: "/images/sell-renovate.webm",
+      mp4: "/images/sell-renovate.mp4",
+      poster: "/images/sell-renovate-poster.jpg",
+    },
+    alt: "BuildTech renovation project during construction",
+    title: "Renovate-to-Sell",
+    text: "Full-scale rehabs of trustee-sale and investment properties, scoped for return and built for speed.",
+  },
+];
+
+const renovationServices = [
+  {
+    image: "/images/cta-build.jpg",
+    // Remove this `video` entry to roll back to the static photo above.
+    video: {
+      webm: "/images/renovations.webm",
+      mp4: "/images/renovations.mp4",
+      poster: "/images/renovations-poster.jpg",
+      // 16:9 clip in a 16:7 box: bias toward the top so the pendant lights aren't cropped.
+      position: "center 10%",
+    },
+    alt: "BuildTech whole-home renovation project",
+    title: "Whole-Home Renovations & Room Additions",
+    text: "Extensive remodels and second-story view additions.",
+  },
+  {
+    image: "/images/buildtech-kitchen.jpg",
+    // Remove this `video` entry to roll back to the static photo above.
+    video: {
+      webm: "/images/buildtech-kitchen.webm",
+      mp4: "/images/buildtech-kitchen.mp4",
+      poster: "/images/buildtech-kitchen-poster.jpg",
+    },
+    alt: "Finished BuildTech kitchen remodel",
+    title: "Kitchen Remodels",
+    text: "Layout, cabinetry, mechanical and finish work under one contract.",
+  },
+  {
+    image: "/images/home-04.jpg",
+    // Remove this `video` entry to roll back to the static photo above.
+    video: {
+      webm: "/images/bathroom-remodel.webm",
+      mp4: "/images/bathroom-remodel.mp4",
+      poster: "/images/bathroom-remodel-poster.jpg",
+      label: "BuildTech bathroom remodeling project",
+    },
+    alt: "BuildTech residential remodeling project",
+    title: "Bathroom Remodels",
+    text: "Full gut-and-rebuild bathrooms, plumbing to tile.",
+  },
+];
+
+const professionalServices = [
+  {
+    icon: ClipboardList,
+    title: "Owner/Builder Project Management",
+    text: "We run the schedule, subs and permits; you keep control.",
+  },
+  {
+    icon: Ruler,
+    title: "Site & Civil Engineering",
+    text: "Street work, curb cuts, sidewalks, water and sewer connections, underground power, storm-water systems — under our Class A license.",
+  },
+  {
+    icon: Store,
+    title: "Commercial Redevelopment",
+    text: "Repositioning and redevelopment of commercial properties.",
+  },
+];
+
+const stats = [
+  { value: 35, suffix: "+", label: "Years building in San Diego" },
+  { value: 250, suffix: "+", label: "Homes" },
+  { value: 300, suffix: "+", label: "Renovations" },
+  { value: 9, suffix: "", label: "Subdivisions" },
+  { value: 50, suffix: "+", label: "Year build standard" },
+];
 ---
 
 <Layout
@@ -10,7 +162,206 @@ const SITE_DESCRIPTION =
   description={SITE_DESCRIPTION}
   wrapperClass="about-page bg-offwhite text-slate"
 >
-  <main id="about-main">
-    <!-- TODO Phase 3: port legacy/src/pages/AboutPage.tsx -->
+  <main>
+    <section class="overflow-hidden bg-white pt-20" aria-labelledby="about-hero-title">
+      <div class="about-container grid min-h-[700px] lg:grid-cols-[1.1fr_.9fr]">
+        <div class="flex items-center py-14 lg:py-24 lg:pr-16">
+          <Reveal>
+            <p class="about-eyebrow">About BuildTech</p>
+            <h1
+              id="about-hero-title"
+              class="about-heading mt-5 text-[clamp(3.2rem,7vw,6.2rem)] leading-[.93] text-navy"
+            >
+              Built from the trades up.
+            </h1>
+            <p class="mt-8 max-w-2xl text-xl leading-relaxed text-slate">
+              From semi-custom subdivisions to challenging canyon estates, ADUs to multi-family,
+              full-scale rehabs to second-story view additions — Michael Corless has been getting it
+              done, and done well, in San Diego for 35 years.
+            </p>
+            <div
+              class="mt-7 flex flex-wrap gap-x-4 gap-y-2 border-y border-slate-200 py-5 text-sm font-semibold text-slate"
+            >
+              <span class="inline-flex items-center gap-2">
+                <BadgeCheck class="size-4 text-steel" />
+                Michael J. Corless
+              </span>
+              <span>President</span>
+              <span>CSLB #835149 (Class A & B)</span>
+              <span>35 years in San Diego</span>
+            </div>
+            <div class="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+              <Button href={quoteHref} size="lg">
+                Get a Free Quote <ArrowRight />
+              </Button>
+              <a
+                href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx"
+                target="_blank"
+                rel="noreferrer"
+                class="focus-ring inline-flex items-center gap-2 rounded-md font-bold text-steel hover:text-navy"
+              >
+                Verify our license <ExternalLink class="size-4" />
+              </a>
+            </div>
+          </Reveal>
+        </div>
+        <div class="relative min-h-[480px] lg:-mr-[max(0px,calc((100vw-1200px)/2))] lg:min-h-full">
+          <img
+            src="/images/michael-corless.jpg"
+            alt="Michael Corless, president of BuildTech Unlimited, at a San Diego project"
+            class="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/35 to-transparent"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-us" class="about-section bg-offwhite" aria-labelledby="timeline-title">
+      <div class="about-container">
+        <Reveal>
+          <SectionHeader eyebrow="From the trades up" title="Three decades. One standard." />
+        </Reveal>
+        <div class="relative mt-16 grid gap-10 md:grid-cols-3 md:gap-12">
+          <div class="absolute top-8 right-[12%] left-[3%] hidden h-px bg-slate-300 md:block"></div>
+          {timeline.map((step, index) => <TimelineStep {...step} index={index} />)}
+        </div>
+      </div>
+    </section>
+
+    <section id="what-we-build" class="about-section bg-white" aria-labelledby="build-title">
+      <div class="about-container">
+        <Reveal>
+          <SectionHeader
+            eyebrow="What we build"
+            title="From canyon estates to kitchen remodels."
+            intro="One licensed team, start to finish — design, permits, construction and engineering under a single contract."
+          />
+        </Reveal>
+        <div class="mt-16">
+          <h3 class="about-heading text-2xl text-navy">
+            Design-Build <span class="text-steel">(our primary focus)</span>
+          </h3>
+          <div class="mt-7 grid gap-6 lg:grid-cols-3">
+            {
+              primaryServices.map((service, index) => (
+                <ServiceCard {...service} index={index} size="large" />
+              ))
+            }
+          </div>
+        </div>
+        <div class="mt-20 border-t border-slate-200 pt-14">
+          <h3 class="about-heading text-2xl text-navy">Renovations & Additions</h3>
+          <div class="mt-7 grid gap-5 lg:grid-cols-3">
+            {
+              renovationServices.map((service, index) => (
+                <ServiceCard {...service} index={index} size="medium" />
+              ))
+            }
+          </div>
+        </div>
+        <div class="mt-20 border-t border-slate-200 pt-14">
+          <h3 class="about-heading text-2xl text-navy">Professional & Engineering Services</h3>
+          <div class="mt-7 grid gap-5 lg:grid-cols-3">
+            {
+              professionalServices.map((service, index) => (
+                <ServiceCard {...service} index={index} size="compact" />
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-navy py-9 text-white" aria-label="BuildTech track record">
+      <div class="about-container grid grid-cols-2 md:grid-cols-5">
+        {stats.map((stat) => <StatTile {...stat} />)}
+      </div>
+    </section>
+
+    <section id="mission" class="about-section bg-offwhite" aria-labelledby="mission-title">
+      <div class="about-container">
+        <Reveal class="mx-auto max-w-4xl text-center">
+          <div class="mx-auto mb-10 h-1 w-20 bg-gold"></div>
+          <h2 id="mission-title" class="sr-only">Our mission</h2>
+          <blockquote class="about-heading text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.2] text-navy">
+            “Consistent, high-quality design, installation and customer service on every project.
+            When quality and speed conflict, quality wins — and we tell you before it affects your
+            schedule.”
+          </blockquote>
+          <p class="mt-8 font-bold text-steel">— Michael Corless, President</p>
+          <div class="mx-auto mt-10 h-1 w-20 bg-gold"></div>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="about-section bg-white" aria-labelledby="service-area-title">
+      <div class="about-container grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        <Reveal>
+          <div
+            class="relative mx-auto aspect-[4/5] max-w-[460px] rounded-xl bg-offwhite p-7 shadow-[inset_0_0_0_1px_#d8dee6]"
+          >
+            <svg
+              viewBox="0 0 400 500"
+              role="img"
+              aria-label="Stylized map of San Diego County service area"
+              class="h-full w-full"
+            >
+              <path
+                d="M108 28 282 42l47 89-12 85 39 86-48 168-172-11-8-86-58-72 32-95-25-93Z"
+                fill="#0f2a44"
+                stroke="#ffc72c"
+                stroke-width="6"></path>
+              <path
+                d="m127 113 127 22 30 69-23 73 36 92-51 49-101-10-5-80-43-43 34-75Z"
+                fill="#2b6ba9"
+                opacity=".82"></path>
+              <path
+                d="M211 350c-24-31-31-45-31-58a31 31 0 1 1 62 0c0 13-7 27-31 58Z"
+                fill="#ffc72c"></path>
+              <circle cx="211" cy="292" r="10" fill="#0f2a44"></circle>
+            </svg>
+            <div
+              class="absolute right-6 bottom-6 rounded-lg bg-white px-4 py-3 text-sm font-bold text-navy shadow-lg"
+            >
+              <MapPin class="mr-2 inline size-4 text-steel" />
+              San Diego County
+            </div>
+          </div>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p class="about-eyebrow">Where we work</p>
+          <h2
+            id="service-area-title"
+            class="about-heading mt-5 text-[clamp(2.5rem,5vw,3.8rem)] leading-[1.05] text-navy"
+          >
+            Serving San Diego County
+          </h2>
+          <p class="mt-7 text-lg leading-relaxed text-slate">
+            Custom homes, ADUs and renovation projects throughout San Diego County. Smaller projects
+            are taken within the City of San Diego as our schedule allows — just ask.
+          </p>
+          <div class="mt-8 rounded-xl border border-slate-200 bg-offwhite p-6">
+            <p class="text-xs font-bold uppercase tracking-[.16em] text-steel">Service area</p>
+            <ul class="mt-4 space-y-3 text-base text-slate">
+              <li class="flex items-center gap-3">
+                <Check class="size-4 text-steel" />
+                San Diego County
+              </li>
+              <li class="flex items-start gap-3">
+                <Check class="mt-1 size-4 shrink-0 text-steel" />
+                City of San Diego — smaller projects as scheduling allows
+              </li>
+            </ul>
+          </div>
+          <div class="mt-7 flex items-center gap-3 text-sm font-semibold text-slate">
+            <ShieldCheck class="size-5 text-steel" />
+            Licensed Class A & B contractor
+          </div>
+        </Reveal>
+      </div>
+    </section>
+
+    <CTABand />
   </main>
+  <StickyCta />
 </Layout>

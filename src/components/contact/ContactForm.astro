@@ -1,0 +1,200 @@
+---
+// Port of legacy/src/components/widgets/ContactForm.tsx, rendered in its idle state.
+// Success, error and field-error UI are present but `hidden`; Phase 4 toggles them.
+import { CheckCircle2, Loader2, TriangleAlert } from "@lucide/astro";
+import Button from "@/components/Button.astro";
+import { contactEmail, phoneDisplay, phoneHref } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  /** URL the form POSTs JSON to. */
+  endpoint?: string;
+  /** Optional heading rendered above the form. */
+  title?: string;
+  /** Optional supporting copy under the heading. */
+  description?: string;
+  submitLabel?: string;
+  class?: string;
+  /** Prefix for the stable field ids (replaces React useId). */
+  idPrefix?: string;
+}
+
+const {
+  endpoint = "/api/submit",
+  title,
+  description,
+  submitLabel = "Send Message",
+  class: className,
+  idPrefix = "contact",
+} = Astro.props;
+
+const id = (field: string) => `${idPrefix}-${field}`;
+
+// Keep in sync with LIMITS in worker/submit.ts.
+const MAX = { name: 100, email: 254, phone: 30, message: 5000 } as const;
+
+const inputClass = cn(
+  "block w-full rounded-xl border bg-white px-4 py-3 text-base text-navy shadow-sm transition-colors",
+  "border-slate-300 placeholder:text-slate-400",
+  "focus:border-steel focus:outline-none focus:ring-2 focus:ring-steel/30",
+  "disabled:cursor-not-allowed disabled:opacity-60",
+  "aria-[invalid=true]:border-red-500 aria-[invalid=true]:focus:ring-red-500/25",
+  "dark:border-white/15 dark:bg-white/5 dark:text-white dark:placeholder:text-white/40",
+  "dark:focus:border-gold dark:focus:ring-gold/30",
+  "dark:aria-[invalid=true]:border-red-400 dark:aria-[invalid=true]:focus:ring-red-400/25",
+);
+const labelClass = "mb-1.5 block text-sm font-semibold text-navy dark:text-white";
+const errorTextClass = "mt-1.5 text-sm text-red-600 dark:text-red-300";
+---
+
+<!-- PHASE4: contact-form — on submit: preventDefault; ignore while loading. Payload {name, email, phone, message, website} from FormData, POST JSON to form[data-endpoint] with headers Content-Type: application/json, Accept: application/json, 20 s AbortController timeout. Loading: form aria-busy="true", every input/textarea/button disabled, hide [data-label-idle], show [data-label-loading]; clear field errors and alert. Success (res.ok && body.ok): form.reset(), hide [data-state="form"], show [data-state="success"]; its "Send another message" button ([data-reset]) returns to idle. Failure: show [data-state="error"] with [data-error-message] = body.error ?? data-msg-generic; timeout (AbortError) → data-msg-timeout; other fetch errors → data-msg-network. For each body.fields[name]: fill and unhide #<id>-error, set aria-invalid="true" and aria-describedby="<id>-error" on the field (remove both when cleared). -->
+<div data-island="contact-form">
+  <div
+    role="status"
+    class={cn(
+      "rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center",
+      "dark:border-emerald-400/30 dark:bg-emerald-400/10",
+      className,
+    )}
+    data-state="success"
+    hidden
+  >
+    <CheckCircle2 class="mx-auto size-12 text-emerald-600 dark:text-emerald-300" aria-hidden="true" />
+    <h3 class="mt-4 font-heading text-2xl font-bold text-navy dark:text-white">
+      Thank you — message received
+    </h3>
+    <p class="mt-2 text-slate dark:text-white/70">
+      We'll review your project details and get back to you shortly.
+    </p>
+    <Button type="button" variant="outlineGold" class="mt-6 text-navy dark:text-gold" data-reset>
+      Send another message
+    </Button>
+  </div>
+
+  <div class={className} data-state="form">
+    {
+      (title || description) && (
+        <header class="mb-6">
+          {title && (
+            <h2 class="font-heading text-3xl font-bold tracking-tight text-navy dark:text-white">
+              {title}
+            </h2>
+          )}
+          {description && <p class="mt-2 text-slate dark:text-white/70">{description}</p>}
+        </header>
+      )
+    }
+
+    <form
+      aria-busy="false"
+      class="grid gap-5 sm:grid-cols-2"
+      data-endpoint={endpoint}
+      data-msg-generic="Something went wrong while sending your message. Please try again."
+      data-msg-timeout="The request timed out. Please check your connection and try again."
+      data-msg-network="We couldn't reach the server. Please check your connection and try again."
+    >
+      <div>
+        <label for={id("name")} class={labelClass}>
+          Full Name <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id={id("name")}
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          maxlength={MAX.name}
+          placeholder="Jane Smith"
+          class={inputClass}
+        />
+        <p id={id("name-error")} class={errorTextClass} hidden></p>
+      </div>
+
+      <div>
+        <label for={id("email")} class={labelClass}>
+          Email Address <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id={id("email")}
+          name="email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          required
+          maxlength={MAX.email}
+          placeholder="jane@example.com"
+          class={inputClass}
+        />
+        <p id={id("email-error")} class={errorTextClass} hidden></p>
+      </div>
+
+      <div class="sm:col-span-2">
+        <label for={id("phone")} class={labelClass}>
+          Phone Number <span class="font-normal text-slate/70 dark:text-white/50">(optional)</span>
+        </label>
+        <input
+          id={id("phone")}
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          inputmode="tel"
+          maxlength={MAX.phone}
+          placeholder="619-555-0123"
+          class={inputClass}
+        />
+        <p id={id("phone-error")} class={errorTextClass} hidden></p>
+      </div>
+
+      <div class="sm:col-span-2">
+        <label for={id("message")} class={labelClass}>
+          Message <span aria-hidden="true">*</span>
+        </label>
+        <textarea
+          id={id("message")}
+          name="message"
+          rows={5}
+          required
+          maxlength={MAX.message}
+          placeholder="Tell us about your project — location, scope, timeline."
+          class={cn(inputClass, "resize-y")}></textarea>
+        <p id={id("message-error")} class={errorTextClass} hidden></p>
+      </div>
+
+      {/* Honeypot — off-screen (not display:none, which some bots skip) and out of the tab/AT order. */}
+      <div aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label for={id("website")}>Leave this field empty</label>
+        <input id={id("website")} name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div
+        role="alert"
+        class={cn(
+          "flex gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 sm:col-span-2",
+          "dark:border-red-400/30 dark:bg-red-400/10 dark:text-red-200",
+        )}
+        data-state="error"
+        hidden
+      >
+        <TriangleAlert class="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+        <p>
+          <span data-error-message></span> You can also call us at <a
+            href={phoneHref}
+            class="whitespace-nowrap font-semibold underline underline-offset-2">{phoneDisplay}</a
+          > or email <a href={`mailto:${contactEmail}`} class="font-semibold underline underline-offset-2"
+            >{contactEmail}</a
+          >.
+        </p>
+      </div>
+
+      <div class="sm:col-span-2">
+        <Button type="submit" size="lg" class="w-full sm:w-auto sm:min-w-52">
+          <span data-label-idle>{submitLabel}</span>
+          <span class="contents" data-label-loading hidden>
+            <Loader2 class="animate-spin" aria-hidden="true" />
+            Sending…
+          </span>
+        </Button>
+      </div>
+    </form>
+  </div>
+</div>

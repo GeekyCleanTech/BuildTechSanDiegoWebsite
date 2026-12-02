@@ -1,12 +1,69 @@
 ---
+// Port of legacy/src/pages/ContactPage.tsx. The form is rendered idle (see PHASE4 comment in ContactForm).
+import { Mail, MapPin, Phone } from "@lucide/astro";
 import Layout from "@/layouts/Layout.astro";
+import ContactForm from "@/components/contact/ContactForm.astro";
+import { contactEmail, phoneDisplay, phoneHref } from "@/lib/site";
 ---
 
 <Layout
   title="Get a Free Quote | BuildTech Unlimited"
   description="Request a free quote from BuildTech Unlimited for custom homes, ADUs, remodels, and engineering across San Diego County."
 >
-  <main id="contact-main">
-    <!-- TODO Phase 3: port legacy/src/pages/ContactPage.tsx -->
+  <main>
+    <section class="bg-white pt-32 pb-8 md:pt-40 md:pb-10" aria-labelledby="contact-page-title">
+      <div class="container-shell">
+        <div class="mb-8 h-1 w-14 bg-gold"></div>
+        <h1 id="contact-page-title" class="section-title text-navy">Get a Free Quote</h1>
+        <p class="mt-6 max-w-[36rem] text-lg text-slate-600">
+          Tell us about your project and we'll get back to you, usually within one business
+          day.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact" class="bg-white pb-20 md:pb-28" aria-label="Quote request">
+      <div class="container-shell grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
+        <div class="rounded-2xl border border-slate-200 bg-offwhite p-6 shadow-sm sm:p-8">
+          <ContactForm submitLabel="Request My Quote" />
+        </div>
+
+        <aside class="rounded-2xl bg-navy p-8 text-white" aria-labelledby="direct-contact-title">
+          <h2 id="direct-contact-title" class="font-heading text-xl font-bold">Prefer to talk?</h2>
+          <p class="mt-3 text-[15px] leading-relaxed text-white/70">
+            Call or email us directly. We're happy to discuss your project.
+          </p>
+          <ul class="mt-8 space-y-5">
+            <li>
+              <a
+                href={phoneHref}
+                class="focus-ring inline-flex items-center gap-3 rounded font-heading text-lg font-bold hover:text-gold"
+              >
+                <Phone class="size-5 text-gold" aria-hidden="true" />
+                {phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${contactEmail}`}
+                class="focus-ring inline-flex items-center gap-3 rounded break-all text-[15px] text-white/85 hover:text-gold"
+              >
+                <Mail class="size-5 shrink-0 text-gold" aria-hidden="true" />
+                {contactEmail}
+              </a>
+            </li>
+            <li class="inline-flex items-center gap-3 text-[15px] text-white/85">
+              <MapPin class="size-5 shrink-0 text-gold" aria-hidden="true" />
+              San Diego County, California
+            </li>
+          </ul>
+          <p class="mt-8 border-t border-white/10 pt-6 text-sm text-white/55">
+            General Engineering &amp; Building Contractor
+            <br />
+            License#: A, B 835149
+          </p>
+        </aside>
+      </div>
+    </section>
   </main>
 </Layout>

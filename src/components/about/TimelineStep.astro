@@ -1,0 +1,27 @@
+---
+import Reveal from "./Reveal.astro";
+
+interface Props {
+  number: string;
+  icon: any;
+  title: string;
+  text: string;
+  index: number;
+}
+const { number, icon: Icon, title, text, index } = Astro.props;
+---
+
+<Reveal delay={index * 0.1} class="relative flex gap-6 md:block">
+  <div
+    class="relative z-10 grid size-14 shrink-0 place-items-center rounded-full border-4 border-offwhite bg-navy text-gold shadow-md md:mb-8 md:size-16"
+  >
+    <Icon class="size-6" stroke-width={1.8} aria-hidden="true" />
+  </div>
+  <div>
+    <span class="text-xs font-bold tracking-[.18em] text-steel">STEP {number}</span>
+    <h3 class="about-heading mt-2 text-2xl leading-tight text-navy md:text-[1.65rem]">
+      {title}
+    </h3>
+    <p class="mt-4 max-w-sm text-lg leading-relaxed text-slate">{text}</p>
+  </div>
+</Reveal>
