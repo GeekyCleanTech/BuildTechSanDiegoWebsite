@@ -8,6 +8,9 @@
 /contact /contact/ 301
 /gallery /gallery/ 301
 
+# WordPress's sitemap URL (listed in its robots.txt and in Search Console) -> the new sitemap.
+/wp-sitemap.xml /sitemap-index.xml 301
+
 # WordPress pages that have no page of their own on this site: send them to the matching
 # section of the home page, so their indexed URLs keep working when the domain moves here.
 /our-services /#services 301

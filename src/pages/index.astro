@@ -175,7 +175,8 @@ const SITE_DESCRIPTION =
   import { reducedMotionQuery } from "@/lib/motion";
 
   // Hero background clip. Legacy autoplayed it unconditionally; it now starts only when motion is
-  // allowed (static HTML has no `autoplay`, so reduced-motion visitors see its first frame).
+  // allowed. The static HTML has no `autoplay` and `preload="none"`, so reduced-motion and no-JS
+  // visitors see the still image behind it (hero-home.avif) and never download the video.
   const hero = document.querySelector<HTMLVideoElement>('video[data-island="hero-video"]');
   if (hero) {
     const query = reducedMotionQuery();

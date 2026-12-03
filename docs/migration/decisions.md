@@ -17,7 +17,7 @@ Calls made during the Astro migration. "Owner" = approved by the site owner; "Ag
 | 11 | Logos and decorative images stay in `public/` (not astro:assets) | Agent | Avoids URL churn; files are already optimized svg/webp/avif |
 | 12 | pnpm stays the package manager (`pnpm-lock.yaml`); `npm run build` still works | Agent | Workers Builds builds the branch successfully with it |
 | 13 | No env var renames | Agent | No `VITE_*` / `import.meta.env` in source; Worker runtime vars unchanged |
-| 14 | `public/_redirects` added with no rules | Agent | No page URL changed; file documents where future 301s go |
+| 14 | `public/_redirects` added (no rules at first; rules added in Phase 7, see #23, #25, #29) | Agent | Home for 301s in the format Cloudflare expects |
 | 15 | Gallery is the only React island (`client:visible`); everything else is vanilla `<script>` (embla-carousel vanilla for testimonials) | Agent (in approved plan) | 1 of 22 components hydrated; home ships ~9 KB gzip JS instead of 190 KB |
 | 16 | Reduced motion now honoured everywhere: Home FadeUp, Counter and hero entrance no longer animate; no video autoplays (hero video included) | Agent | Legacy ignored the setting on Home only; accessibility fix, same visual end state |
 | 17 | Videos ship poster-only in static HTML; a script starts playback when visible and motion is allowed | Agent | No autoplay without JS or under reduced motion |
@@ -31,4 +31,5 @@ Calls made during the Astro migration. "Owner" = approved by the site owner; "Ag
 | 25 | 301s for WordPress-only pages: `/our-services/` → `/#services`, `/meet-our-president/` → `/#president`, `/company-overview/` → `/#overview` (both slash forms) | Owner | Their indexed URLs keep working at cutover |
 | 26 | No redirects for WordPress posts, categories, author pages, `elementskit-content/*` or `metform-form/*`; they return 404 | Agent | They are theme demo content (lorem-ipsum posts, categories cameras/explore/portrait) and plugin internals; redirecting junk to the home page creates soft 404s |
 | 27 | No `/wp-content/uploads/*` → `/images/projects/*` redirect | Agent | Only 1 of 5 sampled gallery files exists at the mirrored WordPress path, so a wildcard rule would mostly redirect to 404s |
-| 28 | Hero video has `preload="none"` | Owner | The 9.4 MB file loads only when the script starts playback (never under reduced motion) |
+| 28 | Hero video has `preload="none"`. Visible effect: reduced-motion and no-JS visitors see the still photo behind the video (`hero-home.avif`, the finished house) instead of the video's first frame. Motion-allowed visitors are unaffected | Owner | The 9.4 MB file loads only when the script starts playback. QA diffs the home hero with the video forced to frame 0 (0.79% / 0.73%); unforced it is 6.62% / 5.68%, hero band only |
+| 29 | `/wp-sitemap.xml` 301s to `/sitemap-index.xml` | Agent (QA note) | WordPress's robots.txt and Search Console point at the old sitemap URL |
