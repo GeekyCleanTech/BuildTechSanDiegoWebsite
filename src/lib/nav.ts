@@ -2,7 +2,7 @@
 // `home`, `about`, `gallery` and `contact` are the hrefs used when the visitor is on that page.
 export const navItems = [
   { label: "HOME", home: "#home", about: "/#home", gallery: "/#home", contact: "/#home" },
-  { label: "ABOUT", home: "/about", about: "/about", gallery: "/about", contact: "/about" },
+  { label: "ABOUT", home: "/about/", about: "/about/", gallery: "/about/", contact: "/about/" },
   { label: "WHY US", home: "#president", about: "#mission", gallery: "/#president", contact: "/#president" },
   { label: "GALLERY", home: "/gallery/", about: "/gallery/", gallery: "#top", contact: "/gallery/" },
   { label: "CONTACT", home: "#contact", about: "#contact", gallery: "#contact", contact: "#contact" },

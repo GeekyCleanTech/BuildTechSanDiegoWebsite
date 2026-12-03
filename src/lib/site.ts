@@ -1,5 +1,5 @@
 // Single source of truth for the "Get a Free Quote" call to action: the /contact page with the quote form.
-export const quoteHref = "/contact";
+export const quoteHref = "/contact/";
 
 export const contactEmail = "info@buildtechsandiego.com";
 

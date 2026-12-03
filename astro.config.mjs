@@ -7,19 +7,16 @@ import react from "@astrojs/react";
 
 const SITE = "https://buildtechsandiego.com";
 
-// Exact URL forms served today (see docs/migration/inventory.md §1). The sitemap lists only these.
-const SITEMAP_URLS = new Set([`${SITE}/`, `${SITE}/about`, `${SITE}/gallery/`, `${SITE}/contact`]);
-const normalize = (/** @type {string} */ url) => {
-  const { pathname } = new URL(url);
-  if (pathname === "/" || pathname.startsWith("/gallery")) return `${SITE}${pathname.replace(/\/?$/, "/")}`;
-  return `${SITE}${pathname.replace(/\/$/, "")}`;
-};
+// Trailing-slash URL forms, matching the live WordPress site on buildtechsandiego.com
+// (see docs/migration/decisions.md). The sitemap lists only these.
+const SITEMAP_URLS = new Set([`${SITE}/`, `${SITE}/about/`, `${SITE}/gallery/`, `${SITE}/contact/`]);
+const normalize = (/** @type {string} */ url) => `${SITE}${new URL(url).pathname.replace(/\/?$/, "/")}`;
 
 export default defineConfig({
   site: SITE,
   output: "static",
-  // Emits about.html, contact.html, gallery/index.html, so Cloudflare serves /about, /contact, /gallery/ as today.
-  build: { format: "preserve" },
+  // Emits about/index.html, contact/index.html, gallery/index.html, so Cloudflare serves /about/, /contact/, /gallery/.
+  build: { format: "directory" },
   trailingSlash: "ignore",
   integrations: [
     sitemap({

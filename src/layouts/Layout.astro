@@ -15,8 +15,8 @@ export interface Props extends SEOProps {
 
 const { wrapperClass, pathname: pathnameProp, ...seo } = Astro.props;
 
-// build.format "preserve" builds about.astro as /about.html and gallery/index.astro as /gallery/index.html;
-// normalise to the served URL forms that lib/nav.ts expects: "/", "/about", "/gallery/", "/contact".
+// Normalise to the served URL forms that lib/nav.ts expects: "/", "/about/", "/gallery/", "/contact/"
+// (the 404 page builds as /404.html and becomes "/404").
 const pathname =
   pathnameProp ??
   (Astro.url.pathname.replace(/\.html$/, "").replace(/(^|\/)index$/, "$1") || "/");

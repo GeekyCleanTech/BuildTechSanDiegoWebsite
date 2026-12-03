@@ -17,6 +17,7 @@ const SITE_DESCRIPTION =
 <Layout
   title="BuildTech Unlimited San Diego – Building Inspiring Spaces"
   description={SITE_DESCRIPTION}
+  canonical={new URL("/", Astro.site).href}
 >
   <main>
     <section
@@ -35,6 +36,7 @@ const SITE_DESCRIPTION =
           muted
           loop
           playsinline
+          preload="none"
           aria-hidden="true"
           data-island="hero-video"
         >

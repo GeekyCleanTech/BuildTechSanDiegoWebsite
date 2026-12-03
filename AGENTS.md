@@ -3,7 +3,7 @@
 Static brochure site for BuildTech Unlimited (https://buildtechsandiego.com).
 
 ## Stack
-- Astro (static output, `build.format: "preserve"`), pnpm, Node 22.
+- Astro (static output, `build.format: "directory"; page URLs end in `/`, e.g. `/about/``), pnpm, Node 22.
 - Tailwind CSS v4, CSS-first: tokens and global CSS live in `src/styles/global.css` (no tailwind.config).
 - Cloudflare Worker (`wrangler.jsonc`): static assets from `./dist`; `worker/` handles `/api/*` (contact form).
 
