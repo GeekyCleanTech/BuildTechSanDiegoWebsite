@@ -620,11 +620,11 @@ export default function AboutPage() {
                 id="service-area-title"
                 className="about-heading mt-5 text-[clamp(2.5rem,5vw,3.8rem)] leading-[1.05] text-navy"
               >
-                Serving San Diego County
+                Serving the City of San Diego
               </h2>
               <p className="mt-7 text-lg leading-relaxed text-slate">
-                Custom homes, ADUs and renovation projects throughout San Diego County. Smaller
-                projects are taken within the City of San Diego as our schedule allows — just ask.
+                Custom homes, ADUs and renovation projects in the City of San Diego. Smaller
+                projects elsewhere in San Diego County are taken as our schedule allows — just ask.
               </p>
               <div className="mt-8 rounded-xl border border-slate-200 bg-offwhite p-6">
                 <p className="text-xs font-bold uppercase tracking-[.16em] text-steel">
@@ -633,11 +633,11 @@ export default function AboutPage() {
                 <ul className="mt-4 space-y-3 text-base text-slate">
                   <li className="flex items-center gap-3">
                     <Check className="size-4 text-steel" />
-                    San Diego County
+                    City of San Diego
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="mt-1 size-4 shrink-0 text-steel" />
-                    City of San Diego — smaller projects as scheduling allows
+                    San Diego County — smaller projects as scheduling allows
                   </li>
                 </ul>
               </div>
