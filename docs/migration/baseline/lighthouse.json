@@ -1,0 +1,48 @@
+{
+  "/": {
+    "performance": 88,
+    "accessibility": 96,
+    "best-practices": 100,
+    "seo": 92,
+    "LCP_ms": 2266,
+    "TBT_ms": 363,
+    "CLS": 0,
+    "totalJsBytes": 198150
+  },
+  "/about": {
+    "performance": 94,
+    "accessibility": 99,
+    "best-practices": 100,
+    "seo": 92,
+    "LCP_ms": 2222,
+    "TBT_ms": 212,
+    "CLS": 0,
+    "totalJsBytes": 198221
+  },
+  "/gallery/": {
+    "performance": 96,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 92,
+    "LCP_ms": 2435,
+    "TBT_ms": 102,
+    "CLS": 0,
+    "totalJsBytes": 198184
+  },
+  "/contact": {
+    "performance": 98,
+    "accessibility": 96,
+    "best-practices": 100,
+    "seo": 92,
+    "LCP_ms": 1873,
+    "TBT_ms": 87,
+    "CLS": 0,
+    "totalJsBytes": 198211
+  },
+  "_meta": {
+    "tool": "lighthouse@12, mobile default (simulated throttling)",
+    "url": "https://buildtechsandiego.misty-star-f3c9.workers.dev",
+    "capturedAt": "2026-12-02T21:06:19.489Z",
+    "totalJsBytes": "transfer bytes of Script requests"
+  }
+}

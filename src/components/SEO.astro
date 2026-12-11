@@ -1,0 +1,48 @@
+---
+// Per-page head tags. Optional tags are emitted only when their prop is passed, so pages
+// that had no canonical / og:image / twitter tags in the legacy site still have none.
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogType?: string;
+  ogImage?: string;
+  twitterCard?: string;
+  jsonLd?: object;
+  jsonLdId?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogType,
+  ogImage,
+  twitterCard,
+  jsonLd,
+  jsonLdId,
+  noindex,
+} = Astro.props;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
+{canonical && <link rel="canonical" href={canonical} />}
+{ogType && <meta property="og:type" content={ogType} />}
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{canonical && <meta property="og:url" content={canonical} />}
+{ogImage && <meta property="og:image" content={ogImage} />}
+{twitterCard && <meta name="twitter:card" content={twitterCard} />}
+{ogImage && <meta name="twitter:image" content={ogImage} />}
+{
+  jsonLd && (
+    <script
+      type="application/ld+json"
+      id={jsonLdId}
+      set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
+    />
+  )
+}

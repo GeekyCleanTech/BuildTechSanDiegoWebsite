@@ -1,0 +1,33 @@
+---
+// Port of Counter in legacy/src/pages/HomePage.tsx, rendered at its final value.
+interface Props {
+  value: number;
+  label: string;
+}
+const { value, label } = Astro.props;
+---
+
+<div class="border-l border-slate-200 pl-4 first:border-l-0 first:pl-0 sm:pl-5" data-island="counter" data-value={value}>
+  <div class="font-heading text-[clamp(2.2rem,5vw,3.5rem)] font-bold leading-none tracking-[-0.02em] text-navy">
+    <span data-counter-value>{value}</span><span class="text-gold">+</span>
+  </div>
+  <p class="mt-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500 sm:text-xs sm:tracking-[0.16em]">
+    {label}
+  </p>
+</div>
+
+<script>
+  import { countUp, onceInView, prefersReducedMotion } from "@/lib/motion";
+
+  // Legacy Counter: from 0 when 70% in view (once), 1200ms easeOutCubic. Legacy ignored reduced
+  // motion; here reduced motion (and no JS) keeps the static final value.
+  if (!prefersReducedMotion()) {
+    document.querySelectorAll<HTMLElement>('[data-island="counter"]').forEach((el) => {
+      const out = el.querySelector<HTMLElement>("[data-counter-value]");
+      const value = Number(el.dataset.value);
+      if (!out || !Number.isFinite(value)) return;
+      out.textContent = "0";
+      onceInView(el, 0.7, () => countUp(value, (n) => (out.textContent = String(n))));
+    });
+  }
+</script>

@@ -1,0 +1,21 @@
+# Cloudflare Workers static-assets redirects (copied to dist/ by Astro).
+# Format: <from> <to> <status>. Use 301 for permanent moves.
+
+# Canonical page URLs end in a slash (/about/, /contact/, /gallery/), the same forms the
+# WordPress site on buildtechsandiego.com uses. Send the no-slash forms there with a 301
+# (Cloudflare's automatic html_handling redirect would be a 307).
+/about /about/ 301
+/contact /contact/ 301
+/gallery /gallery/ 301
+
+# WordPress's sitemap URL (listed in its robots.txt and in Search Console) -> the new sitemap.
+/wp-sitemap.xml /sitemap-index.xml 301
+
+# WordPress pages that have no page of their own on this site: send them to the matching
+# section of the home page, so their indexed URLs keep working when the domain moves here.
+/our-services /#services 301
+/our-services/ /#services 301
+/meet-our-president /#president 301
+/meet-our-president/ /#president 301
+/company-overview /#overview 301
+/company-overview/ /#overview 301

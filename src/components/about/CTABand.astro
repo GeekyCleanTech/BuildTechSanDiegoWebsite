@@ -1,0 +1,43 @@
+---
+import { ArrowRight, Phone } from "@lucide/astro";
+import Button from "@/components/Button.astro";
+import { quoteHref } from "@/lib/site";
+import Reveal from "./Reveal.astro";
+---
+
+<section id="contact" class="relative isolate overflow-hidden text-white" aria-labelledby="contact-title">
+  <img
+    src="/images/buildtech-framing.jpg"
+    alt="BuildTech residential framing job site"
+    loading="lazy"
+    class="absolute inset-0 -z-20 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 -z-10 bg-navy/88"></div>
+  <div class="about-container py-20 md:py-28">
+    <Reveal class="max-w-3xl">
+      <p class="about-eyebrow text-gold">Start a conversation</p>
+      <h2
+        id="contact-title"
+        class="about-heading mt-5 text-[clamp(2.6rem,6vw,4.8rem)] leading-[1.02] text-white"
+      >
+        Talk to Michael about your project.
+      </h2>
+      <p class="mt-7 max-w-2xl text-lg leading-relaxed text-white/80 md:text-xl">
+        Weekly updates, direct access to the people running your job, and a 35-year track record
+        behind every decision.
+      </p>
+      <div class="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+        <Button href={quoteHref} size="lg">
+          Get a Free Quote <ArrowRight />
+        </Button>
+        <a
+          href="tel:6196797051"
+          class="focus-ring inline-flex items-center gap-3 rounded-md text-lg font-bold text-white hover:text-gold"
+        >
+          <Phone class="size-5" />
+          619-679-7051
+        </a>
+      </div>
+    </Reveal>
+  </div>
+</section>

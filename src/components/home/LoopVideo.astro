@@ -1,0 +1,31 @@
+---
+// Port of legacy/src/components/site/LoopVideo.tsx, rendered with its reduced-motion attributes (poster only).
+interface Props {
+  webm: string;
+  mp4: string;
+  poster: string;
+  label: string;
+  class?: string;
+}
+const { webm, mp4, poster, label, class: className } = Astro.props;
+---
+
+<video
+  role="img"
+  aria-label={label}
+  muted
+  playsinline
+  preload="none"
+  poster={poster}
+  class={className}
+  data-island="loop-video"
+>
+  <source src={webm} type="video/webm" />
+  <source src={mp4} type="video/mp4" />
+</video>
+
+<script>
+  import { loopVideo } from "@/lib/motion";
+
+  document.querySelectorAll<HTMLVideoElement>('video[data-island="loop-video"]').forEach(loopVideo);
+</script>

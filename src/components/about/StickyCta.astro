@@ -1,0 +1,30 @@
+---
+import { KeyRound } from "@lucide/astro";
+import Button from "@/components/Button.astro";
+import { quoteHref } from "@/lib/site";
+---
+
+<div
+  class="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/96 p-3 shadow-[0_-8px_30px_rgba(15,42,68,.14)] backdrop-blur md:hidden pointer-events-none translate-y-full transition-transform duration-300"
+  data-island="sticky-cta"
+>
+  <Button href={quoteHref} class="w-full">
+    <KeyRound />
+    Get a Free Quote
+  </Button>
+</div>
+
+<script>
+  // Legacy AboutPage: visible once scrolled at least halfway through the scrollable height.
+  const HIDDEN = ["pointer-events-none", "translate-y-full"];
+  document.querySelectorAll<HTMLElement>('[data-island="sticky-cta"]').forEach((bar) => {
+    const update = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const show = scrollable > 0 && window.scrollY / scrollable >= 0.5;
+      bar.classList.toggle("translate-y-0", show);
+      HIDDEN.forEach((c) => bar.classList.toggle(c, !show));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+  });
+</script>

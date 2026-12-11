@@ -1,0 +1,37 @@
+---
+interface Props {
+  value: number;
+  suffix: string;
+  label: string;
+}
+const { value, suffix, label } = Astro.props;
+---
+
+<div
+  class="border-white/15 px-4 py-7 text-center md:border-l md:first:border-l-0"
+  data-island="stat-tile"
+  data-value={value}
+>
+  <div class="about-heading text-5xl leading-none text-white md:text-6xl">
+    <span data-stat-value>{value}</span>{suffix}
+  </div>
+  <p class="mx-auto mt-3 max-w-40 text-sm font-semibold leading-snug text-white/75">
+    {label}
+  </p>
+</div>
+
+<script>
+  import { countUp, onceInView, prefersReducedMotion } from "@/lib/motion";
+
+  // Legacy StatTile: 0 -> value when 65% in view (once), 1200ms easeOutCubic; reduced motion
+  // shows the final value (the static HTML already does).
+  if (!prefersReducedMotion()) {
+    document.querySelectorAll<HTMLElement>('[data-island="stat-tile"]').forEach((el) => {
+      const out = el.querySelector<HTMLElement>("[data-stat-value]");
+      const value = Number(el.dataset.value);
+      if (!out || !Number.isFinite(value)) return;
+      out.textContent = "0";
+      onceInView(el, 0.65, () => countUp(value, (n) => (out.textContent = String(n))));
+    });
+  }
+</script>

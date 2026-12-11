@@ -1,0 +1,191 @@
+---
+// Port of legacy/src/pages/HomePage.tsx. Interactive parts render their settled state; component scripts add behaviour.
+import { ArrowUpRight, Phone } from "@lucide/astro";
+import Layout from "@/layouts/Layout.astro";
+import Button from "@/components/Button.astro";
+import Counter from "@/components/home/Counter.astro";
+import FadeUp from "@/components/home/FadeUp.astro";
+import LoopVideo from "@/components/home/LoopVideo.astro";
+import ServiceDeck from "@/components/home/ServiceDeck.astro";
+import Testimonials from "@/components/home/Testimonials.astro";
+import { quoteHref } from "@/lib/site";
+// Approved description for / and /about: the legacy site.json text (fixes the duplicate descriptions).
+const SITE_DESCRIPTION =
+  "Explore BuildTech Unlimited’s residential, multifamily, and commercial construction services in San Diego, view homeowner testimonials, and request a free quote.";
+---
+
+<Layout
+  title="BuildTech Unlimited San Diego – Building Inspiring Spaces"
+  description={SITE_DESCRIPTION}
+  canonical={new URL("/", Astro.site).href}
+>
+  <main>
+    <section
+      id="home"
+      class="relative flex min-h-[760px] items-end overflow-hidden bg-navy text-white md:min-h-[820px]"
+    >
+      <img
+        src="/images/hero-home.avif"
+        alt="Finished BuildTech home"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,28,46,.95)_0%,rgba(15,42,68,.74)_48%,rgba(15,42,68,.18)_100%)]"></div>
+      <div class="absolute inset-0 overflow-hidden">
+        <video
+          class="absolute inset-0 h-full w-full object-cover object-center"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+          data-island="hero-video"
+        >
+          <source src="/videos/hero-background.mp4" type="video/mp4" />
+        </video>
+        <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,28,46,.95)_0%,rgba(15,42,68,.74)_48%,rgba(15,42,68,.18)_100%),linear-gradient(0deg,rgba(8,28,46,.7)_0%,transparent_48%)]"></div>
+      </div>
+      <div class="container-shell relative z-10 pb-20 pt-40 md:pb-28">
+        {/* Entrance: CSS animation `hero-in` in global.css (legacy 0.75s, y 28px), gated on `.motion-ok`. */}
+        <div class="max-w-4xl" data-island="hero-entrance">
+          <p class="mb-7 flex items-center gap-4 text-sm font-semibold tracking-[.1em] text-white/80 sm:text-base">
+            <span class="h-px w-10 bg-gold"></span>
+            Residential | Multi-family | Commercial
+          </p>
+          <h1 class="font-heading max-w-4xl text-[clamp(3.3rem,8.5vw,7.5rem)] font-bold leading-[.9] tracking-[-.035em] text-white">
+            BUILDING<br /><span class="text-gold">INSPIRING</span> SPACES
+          </h1>
+          <div class="mt-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+            <Button href={quoteHref} size="lg">
+              GET A FREE QUOTE
+              <ArrowUpRight />
+            </Button>
+            <a
+              href="tel:6196797051"
+              class="focus-ring group flex items-center gap-3 rounded-md font-heading text-lg font-bold text-white"
+            >
+              <span class="grid size-11 place-items-center rounded-full border border-white/30 transition-colors group-hover:border-gold group-hover:text-gold">
+                <Phone class="size-4" />
+              </span>
+              619-679-7051
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section-space bg-white" aria-labelledby="about-title">
+      <div class="container-shell grid items-center gap-14 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
+        <FadeUp>
+          <p class="eyebrow">BuildTech Unlimited, Inc.</p>
+          <h2 id="about-title" class="section-title mt-5 text-navy">
+            Over 35 Years of Experience In San Diego County
+          </h2>
+        </FadeUp>
+        <FadeUp delay={0.1}>
+          <p class="text-xl leading-[1.65] text-slate sm:text-2xl">
+            Our management staff and dedicated team of subcontractors have built over 250 new
+            homes and completed over 300 renovations throughout San Diego County
+          </p>
+          <div
+            id="overview"
+            class="mt-12 grid grid-cols-3 gap-3 border-t border-slate-200 pt-10 sm:gap-8"
+          >
+            <Counter value={35} label="Years" />
+            <Counter value={250} label="New Homes" />
+            <Counter value={300} label="Renovations" />
+          </div>
+        </FadeUp>
+      </div>
+    </section>
+
+    <section id="services" class="section-space bg-offwhite" aria-labelledby="services-title">
+      <div class="container-shell">
+        <FadeUp class="mb-14 max-w-2xl">
+          <h2 id="services-title" class="section-title mt-5 text-navy">Our Services</h2>
+        </FadeUp>
+        <FadeUp>
+          <ServiceDeck />
+        </FadeUp>
+      </div>
+    </section>
+
+    <section id="president" class="relative overflow-hidden bg-navy py-24 text-white md:py-28">
+      <div class="absolute -top-40 right-0 size-[500px] rounded-full bg-steel/20 blur-3xl"></div>
+      <div class="container-shell relative">
+        <FadeUp class="mx-auto max-w-5xl text-center">
+          <div class="mx-auto mb-8 h-1 w-14 bg-gold"></div>
+          <blockquote class="font-heading text-[clamp(1.9rem,4vw,3.5rem)] font-bold leading-[1.2] tracking-[-.02em]">
+            “Our goal is to excel in customer service and have a positive impact on each
+            community and every person we work with.”
+          </blockquote>
+          <p class="mt-8 text-sm font-semibold uppercase tracking-[.16em] text-gold">
+            — Michael Corless, President
+          </p>
+        </FadeUp>
+      </div>
+    </section>
+
+    <section id="gallery" class="bg-white py-6" aria-label="BuildTech project gallery">
+      <div class="px-3">
+        <FadeUp class="overflow-hidden rounded-xl">
+          <LoopVideo
+            webm="/images/gallery-custom-homes.webm"
+            mp4="/images/gallery-custom-homes.mp4"
+            poster="/images/gallery-custom-homes-poster.jpg"
+            label="BuildTech custom home project"
+            class="aspect-video h-auto max-h-[80vh] w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+          />
+        </FadeUp>
+      </div>
+    </section>
+
+    <Testimonials />
+
+    <section
+      id="contact"
+      class="relative isolate flex min-h-[560px] items-center overflow-hidden text-white"
+    >
+      <img
+        src="/images/cta-build.jpg"
+        alt="BuildTech construction project"
+        loading="lazy"
+        class="absolute inset-0 -z-20 h-full w-full scale-105 object-cover blur-[2px]"
+      />
+      <div class="absolute inset-0 -z-10 bg-navy/80"></div>
+      <div class="container-shell py-24 text-center">
+        <FadeUp class="mx-auto max-w-4xl">
+          <p class="eyebrow text-gold">BuildTech Unlimited, Inc.</p>
+          <h2 class="mt-5 font-heading text-[clamp(2.5rem,6vw,5.5rem)] font-bold leading-[.98] tracking-[-.035em]">
+            Building Tomorrow's Homes Today
+          </h2>
+          <p class="mt-7 text-lg text-white/80 sm:text-xl">
+            Contact us today for all your construction needs
+          </p>
+          <Button href={quoteHref} size="lg" class="mt-10">
+            GET A FREE QUOTE
+            <ArrowUpRight />
+          </Button>
+        </FadeUp>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  import { reducedMotionQuery } from "@/lib/motion";
+
+  // Hero background clip. Legacy autoplayed it unconditionally; it now starts only when motion is
+  // allowed. The static HTML has no `autoplay` and `preload="none"`, so reduced-motion and no-JS
+  // visitors see the still image behind it (hero-home.avif) and never download the video.
+  const hero = document.querySelector<HTMLVideoElement>('video[data-island="hero-video"]');
+  if (hero) {
+    const query = reducedMotionQuery();
+    const apply = () => {
+      hero.muted = true;
+      if (query.matches) hero.pause();
+      else hero.play().catch(() => {});
+    };
+    apply();
+    query.addEventListener("change", apply);
+  }
+</script>

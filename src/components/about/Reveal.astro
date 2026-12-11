@@ -1,0 +1,27 @@
+---
+// Port of Reveal in legacy/src/pages/AboutPage.tsx. Rendered in its settled state (fully visible).
+interface Props {
+  class?: string;
+  delay?: number;
+}
+const { class: className, delay = 0 } = Astro.props;
+---
+
+<div class={className} data-island="reveal" data-reveal-delay={delay}>
+  <slot />
+</div>
+
+<script>
+  import { entrance } from "@/lib/motion";
+
+  // Legacy Reveal: whileInView once, amount 0.2, 0.3s easeOut, y 24px; skipped under reduced motion
+  // (no `motion-ok` class, so the CSS start state never applies).
+  document.querySelectorAll<HTMLElement>('[data-island="reveal"]').forEach((el) =>
+    entrance(el, {
+      amount: 0.2,
+      duration: 300,
+      delay: Number(el.dataset.revealDelay || 0) * 1000,
+      easing: "cubic-bezier(0, 0, 0.58, 1)",
+    }),
+  );
+</script>

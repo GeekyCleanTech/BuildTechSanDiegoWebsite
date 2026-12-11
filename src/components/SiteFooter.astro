@@ -1,0 +1,64 @@
+---
+// Port of legacy/src/components/site/SiteFooter.tsx. The year is fixed at build time (approved).
+import { Phone } from "@lucide/astro";
+import { isCurrent, navHref, navItems } from "@/lib/nav";
+
+interface Props {
+  pathname: string;
+}
+const { pathname } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-[#091c2d] py-16 text-white">
+  <div class="container-shell">
+    <div class="grid gap-12 border-b border-white/10 pb-14 lg:grid-cols-[1.4fr_.7fr_.7fr]">
+      <div class="max-w-xl">
+        <img src="/images/footer-logo.svg" alt="BuildTech Unlimited, Inc" class="h-24 w-auto" loading="lazy" />
+        <p class="mt-7 text-[15px] leading-relaxed text-white/65">
+          Construction, real estate development, and project management throughout San Diego County. Solution
+          oriented. Value-add inspired. Delivering outstanding quality and design on every project.
+        </p>
+      </div>
+      <div>
+        <h2 class="font-heading text-sm font-bold uppercase tracking-[.14em] text-gold">Navigate</h2>
+        <nav class="mt-6 flex flex-col gap-3" aria-label="Footer navigation">
+          {
+            navItems.map((item) => (
+              <a
+                href={navHref(item, pathname)}
+                aria-current={isCurrent(item, pathname) ? "page" : undefined}
+                class="focus-ring w-fit rounded text-sm text-white/65 transition-colors hover:text-white"
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+      <div>
+        <h2 class="font-heading text-sm font-bold uppercase tracking-[.14em] text-gold">Contact</h2>
+        <p class="mt-6 font-heading font-bold">Michael J. Corless, President</p>
+        <p class="mt-3 text-sm leading-relaxed text-white/65">General Engineering &amp; Building Contractor</p>
+        <p class="mt-2 text-sm text-white/65">License#: A, B 835149</p>
+        <p class="mt-2 text-sm text-white/65">San Diego County, California</p>
+        <a
+          href="mailto:info@buildtechsandiego.com"
+          class="focus-ring mt-3 block w-fit rounded text-sm text-white/65 transition-colors hover:text-gold"
+        >
+          info@buildtechsandiego.com
+        </a>
+        <a
+          href="tel:6196797051"
+          class="focus-ring mt-6 inline-flex items-center gap-2 rounded font-heading text-lg font-bold text-white hover:text-gold"
+        >
+          <Phone class="size-4" />
+          619-679-7051
+        </a>
+      </div>
+    </div>
+    <div class="pt-7 text-xs uppercase tracking-[.12em] text-white/65">
+      © {year} BuildTech Unlimited, Inc.
+    </div>
+  </div>
+</footer>

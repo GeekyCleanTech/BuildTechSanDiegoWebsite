@@ -1,0 +1,43 @@
+---
+import { Mail } from "@lucide/astro";
+import Layout from "@/layouts/Layout.astro";
+import Button from "@/components/Button.astro";
+import { quoteHref } from "@/lib/site";
+// Nav: no `pathname` override, so header/footer use the /about href set (HOME -> /#home,
+// WHY US -> #mission, CONTACT -> #contact). The two in-page targets are the section and its button row.
+---
+
+<Layout
+  title="Page Not Found | BuildTech Unlimited San Diego"
+  description="The page you are looking for could not be found. Explore BuildTech Unlimited's construction services in San Diego County."
+  noindex
+>
+  <main>
+    <section
+      id="mission"
+      class="bg-white pt-32 pb-20 md:pt-40 md:pb-28"
+      aria-labelledby="not-found-title"
+    >
+      <div class="container-shell">
+        <div class="mb-8 h-1 w-14 bg-gold"></div>
+        <h1 id="not-found-title" class="section-title text-navy">Page not found</h1>
+        <p class="mt-6 max-w-[34rem] text-lg text-slate-600">
+          The page you’re looking for doesn’t exist or may have moved.
+        </p>
+        <div id="contact" class="mt-9 flex flex-wrap items-center gap-x-4 gap-y-4">
+          <Button href={quoteHref} size="lg">
+            <Mail aria-hidden="true" />
+            GET A FREE QUOTE
+          </Button>
+          <Button
+            href="/"
+            size="lg"
+            class="border-navy bg-transparent text-navy hover:bg-navy hover:text-white"
+          >
+            BACK TO HOME
+          </Button>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

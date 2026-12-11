@@ -1,0 +1,17 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  centered?: boolean;
+}
+const { eyebrow, title, intro, centered = false } = Astro.props;
+---
+
+<div class={centered ? "mx-auto max-w-3xl text-center" : "max-w-4xl"}>
+  {eyebrow && <p class="about-eyebrow">{eyebrow}</p>}
+  <h2 class="about-heading mt-4 text-[clamp(2.4rem,5vw,3.8rem)] leading-[1.06] text-navy">
+    {title}
+  </h2>
+  {intro && <p class="mt-6 text-lg leading-relaxed text-slate md:text-xl">{intro}</p>}
+</div>

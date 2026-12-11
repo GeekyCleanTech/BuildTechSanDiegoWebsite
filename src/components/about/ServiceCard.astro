@@ -1,0 +1,91 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import Reveal from "./Reveal.astro";
+
+export type ServiceVideo = {
+  webm: string;
+  mp4: string;
+  poster: string;
+  label?: string;
+  position?: string;
+};
+
+interface Props {
+  image?: string;
+  video?: ServiceVideo;
+  alt?: string;
+  icon?: any;
+  title: string;
+  text: string;
+  index: number;
+  size: "large" | "medium" | "compact";
+}
+const { image, video, alt, icon: Icon, title, text, index, size } = Astro.props;
+const compact = size === "compact";
+const medium = size === "medium";
+const mediaClass =
+  "h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]";
+---
+
+<Reveal delay={index * 0.07} class="h-full">
+  <article
+    class={`group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(15,42,68,.13)] ${compact ? "p-6" : ""}`}
+  >
+    {
+      image && (
+        <div class={`${medium ? "aspect-[16/7]" : "aspect-video"} overflow-hidden bg-slate-100`}>
+          {video ? (
+            <>
+              <video
+                data-island="service-video"
+                role="img"
+                aria-label={video.label ?? alt}
+                muted
+                playsinline
+                preload="none"
+                poster={video.poster}
+                style={video.position ? { objectPosition: video.position } : undefined}
+                class={mediaClass}
+              >
+                <source src={video.webm} type="video/webm" />
+                <source src={video.mp4} type="video/mp4" />
+              </video>
+            </>
+          ) : (
+            <img src={image} alt={alt ?? ""} loading="lazy" class={mediaClass} />
+          )}
+        </div>
+      )
+    }
+    {
+      compact && Icon && (
+        <div class="grid size-11 place-items-center rounded-lg bg-navy text-gold">
+          <Icon class="size-5" aria-hidden="true" />
+        </div>
+      )
+    }
+    <div class={`${compact ? "pt-5" : medium ? "p-6" : "p-7 md:p-8"} flex flex-1 flex-col`}>
+      <h4
+        class={`about-heading text-navy ${compact ? "text-xl" : medium ? "text-[1.35rem]" : "text-2xl"}`}
+      >
+        {title}
+      </h4>
+      <p class={`${compact ? "mt-3 text-base" : "mt-4 text-lg"} leading-relaxed text-slate`}>
+        {text}
+      </p>
+      <a
+        href="/#gallery"
+        class="focus-ring mt-auto inline-flex w-fit items-center gap-2 rounded pt-6 text-sm font-bold text-steel transition-colors hover:text-navy"
+      >
+        View projects <ArrowRight class="size-4" aria-hidden="true" />
+      </a>
+    </div>
+  </article>
+</Reveal>
+
+<script>
+  import { loopVideo } from "@/lib/motion";
+
+  // Static HTML is poster-only; playback starts only when visible and motion is allowed.
+  document.querySelectorAll<HTMLVideoElement>('video[data-island="service-video"]').forEach(loopVideo);
+</script>

@@ -9,6 +9,8 @@ type Props = {
   visibleIds: ReadonlySet<string>;
   /** Changes whenever the filter changes; triggers the FLIP reflow. */
   filterKey: string;
+  /** False skips the FLIP animation for this layout change (still re-measures). Astro port addition. */
+  animate?: boolean;
   onOpen: (id: string, trigger: HTMLElement) => void;
 };
 
@@ -30,7 +32,7 @@ function measure(list: HTMLElement) {
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function GalleryGrid({ photos, visibleIds, filterKey, onOpen }: Props) {
+export function GalleryGrid({ photos, visibleIds, filterKey, animate = true, onOpen }: Props) {
   const listRef = useRef<HTMLUListElement>(null);
   // Positions (relative to the list, so scrolling doesn't matter) from the previous layout.
   const lastBoxes = useRef(new Map<string, Box>());
@@ -41,7 +43,7 @@ export function GalleryGrid({ photos, visibleIds, filterKey, onOpen }: Props) {
     if (!list) return;
     const next = measure(list);
     const previous = lastBoxes.current;
-    if (previous.size > 0 && !prefersReducedMotion()) {
+    if (animate && previous.size > 0 && !prefersReducedMotion()) {
       next.forEach((to, id) => {
         const el = list.querySelector<HTMLElement>(`li[data-id="${id}"]`);
         if (!el) return;
